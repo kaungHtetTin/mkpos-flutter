@@ -1,0 +1,31 @@
+Generated using the built-in image_gen tool. Preview concept, not an implemented screen.
+
+Use case: ui-mockup.
+Create ONE high-fidelity professional UI design comparison board for MKPOS, an established Myanmar retail point-of-sale Flutter app. This is a DESIGN PREVIEW, not a marketing advertisement. Show a complete mobile PHONE checkout mockup and a matching landscape TABLET checkout mockup side by side. Flat, straight-on Figma-quality digital artboards, no perspective, no hands, no photographic devices. All screen contents visible, no cropping or overlapping screens. Wide landscape composition, generous neutral light-gray background, phone on left and tablet on right. Small elegant captions above screens: "PHONE" and "TABLET". Make the two screens large enough that every label and number is crisp and legible. There must be clear typographic hierarchy and impeccable alignment.
+
+Design direction: a polished, quiet, focused payment workspace inspired by the transactional clarity of Square and Shopify POS, but ORIGINAL MKPOS identity, no competitor logos. White continuous screen surfaces; near-black typography; muted secondary text; restrained deep emerald #0E684E; thin pale-gray dividers. No stacks of bordered cards, no heavy drop shadows, no decorative gradients. Consistent clean sans-serif similar to Inter/Roboto, tabular digits for amounts. Only the main action uses solid emerald. There is NO global bottom navigation, NO AI/chat icon, NO giant order-summary form, NO stock data, NO unit-count or line-count summary. No colored dashboard widgets. Back control is a plain arrow, with no circle or border. Do not invent an app logo.
+
+PHONE SCREEN, a realistic ~393 x 852 logical-pixel portrait interface:
+- Modest status bar above a slim header showing a left-facing back arrow and "Checkout". Nothing else in header.
+- A small muted centered label "Amount due", then the dominant large centered amount "65,000 Ks".
+- A restrained small text-action row centered beneath: "Order details" and "Add discount", separated by a subtle middle dot.
+- Thin divider and a compact secondary customer row: simple person outline icon, "Walk-in customer", small "Change" link aligned to right. This row must not dominate.
+- Main payment area uses one compact method-selector row: small cash outline icon, "Cash", downward chevron at far right; small field label "Payment method" above it. This is a neat row, not chips or a large tile grid.
+- Label "Amount received"; large right-aligned editable amount "70,000" with muted "Ks" suffix and subtle emerald focus underline. No oversized surrounding card.
+- Three small neutral quick-amount controls in one row: "Exact", "70,000", "100,000", with 70,000 subtly selected. Consistent spacing and discreet hairline outlines.
+- A slim row showing "Change to give" at left and a confidently readable emerald "5,000 Ks" at right. No filled green panel.
+- A neatly aligned numeric keypad, 3 columns x 4 rows: 1 2 3 / 4 5 6 / 7 8 9 / 00 0 backspace icon. Large readable numbers, generous touch areas, almost-white or very pale-gray key backgrounds, subtle rounded corners; no glossy buttons.
+- A single emerald primary button spans the content width above the bottom safe area. Exact label "Complete sale". No other primary action. There must be enough separation from keypad to avoid accidental taps.
+
+TABLET SCREEN, realistic 1024 x 768 landscape interface from the SAME design system:
+- Slim top header, left back arrow and "Checkout"; no global nav.
+- True two-column layout separated by a thin vertical divider. Left column ~35% in a very pale neutral surface, right column ~65% white.
+- LEFT: heading "Order summary"; compact customer row "Walk-in customer" and "Change"; three aligned receipt-like product rows:
+  "Premium Jasmine Rice" with secondary "2 × 18,500 Ks" and right-aligned total "37,000 Ks";
+  "Sunflower Cooking Oil" with secondary "2 × 8,500 Ks" and right-aligned total "17,000 Ks";
+  "Green Tea — Original" with secondary "2 × 5,500 Ks" and right-aligned total "11,000 Ks".
+  At bottom of this receipt area: "Subtotal" / "65,000 Ks", small "Add discount" text action, and a strong "Total" / "65,000 Ks". Math must be exactly correct.
+- RIGHT: focused payment workspace centered within available width. Small "Amount due", big "65,000 Ks"; compact Cash method selector row; Amount received 70,000 Ks with focus underline; quick amounts Exact / 70,000 / 100,000; Change to give 5,000 Ks; matching 3x4 numeric keypad in a balanced bounded width; single wide "Complete sale" emerald button anchored near bottom.
+- Match the phone's icon stroke, controls, typography hierarchy, color, spacing, and clear selected states.
+
+Cash math is invariant in both: 65,000 due, 70,000 received, 5,000 change. No currency symbols other than Ks. No placeholder lorem ipsum. This should look like a carefully art-directed production retail payment product, not an admin form template. Keep the whole composition understated and practical.

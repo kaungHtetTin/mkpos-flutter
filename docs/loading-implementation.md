@@ -1,0 +1,11 @@
+# Unified loading experience
+
+Session restoration and workspace preparation use the same branded MKPOS opening screen, with one small spinner and one message. StartupGate keeps the routed content offstage until the permitted landing page is ready. For Sell, that includes its initial settings/categories and first bounded product page. The initial-load Future is shared with the Sell screen, so preload and screen mounting do not issue duplicate catalog requests.
+
+The gate opens once per signed-in account identity. Subsequent search, filtering, refresh and pagination never reopen it. Account changes invalidate pending startup work. Existing permission/deep-link routing remains in charge of the landing destination; accounts landing outside Sell do not prefetch Sell.
+
+Restoration failures offer Retry and Sign out on the same branded surface. Workspace configuration fallback and first catalog/metadata failures use their existing visible in-page notices and retry controls after startup finishes; failures do not leave an endless opening spinner. Native network requests remain bounded by the API timeout.
+
+After startup, page, detail, form and first-list requests use one 3px horizontal `MkLoadingState`. Search and filter changes use the same track. Pull-to-refresh uses `MkRefreshIndicator` to overlay the track at the top of the scrollable, retaining Flutter gesture handling. Pagination retains existing rows and uses the compact `MkLoadingMore` spinner through `MkListFooter`. The track and spinner respect reduced motion. Pull-to-refresh retains the current cards and total, replaces the first page atomically when it succeeds, and retains the cards with an inline retry if it fails. Refresh suppresses the additional footer spinner while the shared refresh indicator is active.
+
+Verification: 107 automated tests pass, including deliberately delayed session, workspace and catalog responses, single initial catalog request, opening-screen removal, retained refresh data/replacement/failure and compact pagination presentation. Existing auth expiry, permission, Back, drawer and Sell checks remain passing. Formatting and analysis pass. Android is built and installed on the connected phone; web build and device observations are recorded in the delivery response. No real sale/customer mutation was used for verification.

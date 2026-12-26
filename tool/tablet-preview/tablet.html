@@ -1,0 +1,116 @@
+﻿<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>MKPOS · Tablet preview</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #e6ecee;
+      color: #183630;
+      font: 14px system-ui;
+    }
+    header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      height: 54px;
+      background: white;
+      border-bottom: 1px solid #ccd6d6;
+    }
+    select,
+    button {
+      font: inherit;
+      padding: 6px 10px;
+      background: white;
+      border: 1px solid #bccdca;
+      border-radius: 6px;
+      color: inherit;
+      cursor: pointer;
+    }
+    button {
+      background: #006654;
+      color: white;
+    }
+    span {
+      color: #9a4300;
+      font-weight: 600;
+    }
+    main {
+      height: calc(100vh - 54px);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    iframe {
+      border: 0;
+      background: white;
+      transform-origin: top left;
+      border-radius: 12px;
+      box-shadow: 0 4px 22px #18363020;
+    }
+    output {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+  <header>
+    <b>MKPOS</b
+    ><select id="size" aria-label="Screen size">
+      <option>1024 × 768</option>
+      <option>1280 × 800</option>
+      <option>1366 × 1024</option>
+      <option>1366 × 768</option>
+      <option>1440 × 900</option>
+      <option>1920 × 1080</option>
+      <option>1023 × 768</option>
+      <option>960 × 540</option>
+      <option>840 × 700</option>
+      <option>768 × 1024</option>
+      <option>640 × 850</option>
+      <option>639 × 850</option>
+      <option>600 × 960</option>
+      <option>599 × 900</option>
+      <option>393 × 852</option>
+      <option>320 × 720</option></select
+    ><button id="rotate">Rotate ↻</button><output></output
+    ><span>Live data</span>
+  </header>
+  <main>
+    <div><iframe title="MKPOS Plus" src="/"></iframe></div>
+  </main>
+  <script>
+    const frame = document.querySelector("iframe"),
+      size = document.querySelector("select"),
+      box = frame.parentElement;
+    const preset = new URLSearchParams(location.search).get("width");
+    const option = Array.from(size.options).find(
+      (item) => item.text.split(" × ")[0] === preset,
+    );
+    if (option) size.value = option.value;
+    let rotated = false;
+    function fit() {
+      let [w, h] = size.value.split(" × ").map(Number);
+      if (rotated) [w, h] = [h, w];
+      const scale = Math.min(1, (innerWidth - 24) / w, (innerHeight - 78) / h);
+      box.style.width = w * scale + "px";
+      box.style.height = h * scale + "px";
+      frame.style.width = w + "px";
+      frame.style.height = h + "px";
+      frame.style.transform = "scale(" + scale + ")";
+      document.querySelector("output").textContent =
+        w + " × " + h + " · " + Math.round(scale * 100) + "%";
+    }
+    size.onchange = () => {
+      rotated = false;
+      fit();
+    };
+    document.querySelector("button").onclick = () => {
+      rotated = !rotated;
+      fit();
+    };
+    window.onresize = fit;
+    fit();
+  </script>
+</html>

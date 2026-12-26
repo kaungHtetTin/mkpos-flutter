@@ -1,0 +1,51 @@
+# MKPOS Flutter
+
+## Permanent visual parity rule for every handoff
+Treat the existing mobile/ React app as the visual specification for each Flutter screen. Match its hierarchy, order, grouping, alignment, icons, colors, emphasis, button placement, tabs, history rows, forms and states. Do not substitute a generic layout or redesign a module. Only explicit user-approved shared overrides take priority, including compact density, typography, shared card and input surfaces, search and filter controls, app bars, pinned form actions, smaller FABs, standardized bottom sheets and device CSV saving. Apply each exception narrowly. Compare each route against its actual mobile JSX and effective CSS, then review corresponding screenshots side by side where available. Report any unverified visual differences separately from test results. Carry this rule into future agent handoffs.
+
+For Contacts, compare mobile/artifacts/customers-reference/screen-028 through 033 and mobile/artifacts/suppliers-reference/chromium/034 through 039 against the outputs from MKPOS_UI_SCREENSHOTS=1 flutter test test/contacts_test.dart. Check the live JSX and CSS for changes since the reference screenshots were taken.
+
+This is the active replacement application. Use Flutter/Dart for Android and iOS; `mobile/` remains the Capacitor reference. Do not resume the abandoned React Native starter.
+
+- Follow `docs/development-roadmap.md`. Complete only the requested phase, with user testing between phases.
+- Preserve the existing mobile screen hierarchy, grouped menu, full-page forms, three-step Sell flow, filters, validation, permissions, subscriptions, and Back behavior. Inspect the actual mobile and Laravel code before implementing each module.
+- Use shared theme tokens and components. Changes to typography, cards and spacing can be modest; avoid redesigning workflows.
+- Read `docs/design-system.md` before adding UI. Import `core/ui/mk_ui.dart` in features. Use `MkSpace`, `MkRadius`, `AppLayout`, `MkTokens` and the app TextTheme/ColorScheme; do not introduce feature-local visual tokens or duplicate panels, headers, fields, buttons or notices. Native controls that inherit the central theme do not need redundant wrappers.
+- Adapt to available width and orientation, support safe areas and text scaling, and keep touch targets at least 48 logical pixels.
+- Authenticated screens must share refresh handling for app/session metadata and page data. Dynamic lists must load bounded pages endlessly with deduplication, stale-response guards, retry and preserved state on Back.
+- Preserve tenant isolation and clear account-scoped caches on logout/account changes. Never embed credentials or log access tokens.
+- Use existing Laravel endpoints and token auth headers; do not change production data to verify UI.
+- Keep platform files generated with Flutter tooling and configure networking/secure storage with `tool/configure-platforms.mjs`.
+- Run `dart format --output=none --set-exit-if-changed lib test`, `flutter analyze`, `flutter test`, and target builds when tools are available. Report checks that could not run.
+- Validate every in-scope control and source-state restoration. A build passing is not evidence of device interaction behavior.
+- After every app update, build, install and launch the updated app on the connected physical Android device. If the device is unavailable, report that explicitly. Respect the user's per-update instructions about skipping tests.
+
+- Use showMkSheet for every bottom sheet. Use MkSheetLayout.menu with MkSheetAction for commands and short choices, MkSheetLayout.picker for searchable or paginated lists, and the default layout for content. Let the shared sheet own the header, divider, dismissal, safe area and keyboard insets.
+- User UI preference: all dismiss/close buttons for navigation drawers, filter drawers, bottom sheets/dialogs and notices must use the shared borderless `MkDismissButton` (24px X, 48px target, transparent resting background). Do not add circular outlines or boxed borders, even when the Capacitor reference has them. Adapt foreground color for contrast only.
+- Filter drawers must use the same responsive width as main navigation via `MkNavigationStyle.drawerWidth`; do not introduce separate filter drawer widths.
+
+- Keep startup unified: use `MkStartupScreen` and `StartupGate` across session/workspace/first Sell catalog readiness. After startup use one horizontal `MkLoadingState` for the initial request and `MkRefreshIndicator` for pull-to-refresh. Keep existing rows during refresh. Use a compact `MkLoadingMore` spinner for pagination. Avoid duplicate indicators and skeletons.
+
+- Checkout follows `docs/checkout-ux.md`: shared navigation on Checkout and New customer, with split order/payment columns on Checkout from 840px. Use `MkCheckoutStyle`. The latest user preference supersedes the mockup keypad/dropdown: use the system numeric keyboard and small borderless inline payment-method options with a check icon and light background for the selected method that wrap naturally across lines, with sufficient spacing between sections. Preserve sale rules and the retained cart.
+
+- Keep payment-method options small and dense. Exact/suggested-amount buttons and Complete sale must inherit the same shared Sell button dimensions used by Cart (outlined and primary respectively); do not add checkout-specific size/padding overrides or fixed payment-option widths.
+
+- New customer from Checkout must follow the main Capacitor Customers CRUD CustomerForm in mobile/src/customers/CustomersScreen.jsx and customer-reference.css, not the old checkout-specific form. Use MkCustomerFormStyle, separate Contact information/Additional details cards and a pinned action bar above the bottom navigation. Save selects the customer and returns to the retained Checkout; common navigation and Back preserve drafts.
+
+- App-wide card/input appearance follows the approved Products design (14px outlined cards with subtle light-mode shadows, 10px inputs, shared MkAddButton, MkMetricCard and MkHighlightPanel) in `MkSurfaceStyle` (`core/theme/surface_style.dart`). All screen themes must retain its card chrome and input borders, focus/error/disabled states, fill and padding. Do not reintroduce feature-specific card outlines/radii or input border/padding overrides. Content layout/typographic hierarchy and compound quantity-input interiors may vary; the enclosing control uses the shared surface style. This user instruction supersedes older Capacitor/customer-form/checkout surface measurements.
+
+- Explicit user exception to MkSurfaceStyle: Checkout Discount and Amount received retain their prior underlined, unfilled, right-aligned money-input design via MkCheckoutStyle.moneyBorder/moneyPadding. Discount stays 16px and received amount 24px. All other inputs keep the common auth standard.
+
+- Permanent button/action standard: View cart, Continue to checkout and Search define primary/secondary sizing through `MkActionStyle` (42px visual minimum, 12px horizontal/8px vertical padding, 13px semibold text, 10px radius and padded touch targets). Filter Apply/secondary actions and form Cancel/Create/Save must inherit this standard rather than supplying local dimensions. New customer and future full-page submission forms use `Expanded` scrolling content plus `MkFormActions` pinned above bottom navigation, matching the Sell footer's insets/divider. Equal-height primary/Cancel pairs must remain accessible while scrolling and handle text scaling. This supersedes the older inline New customer action placement and feature-specific action sizing.
+
+- Standard action sizing distinguishes the 42px painted button surface from its 48px padded touch target. Do not stretch normal-size form action rows vertically: this expands the painted buttons beyond View cart/Continue to checkout. MkFormActions centers normal buttons and only equalizes heights for enlarged text. Visual regression compares actual Material surface height with the Sell action, not only the outer touch bounds.
+
+- All app bars must use MkAppBarStyle (core/theme/app_bar_style.dart): 48px action slots, 14px edge insets, 6px Back-to-title gap, common responsive height and 720px aligned header content on wide screens. Checkout can have a wider body, but its header actions must align with other modules. AuthFrame and MkPageScaffold share the same geometry; do not add page-specific app-bar button size/margin overrides.
+
+- Keep list search consistent with Sell and Products across all modules, including Purchases. Use `MkSearchField` for the shared outlined input, inline hint, search icon and clear action. Use its `MkProductSearchField` wrapper for product searches with `Icons.qr_code_scanner`. Reuse `MkFilterButton` alongside the field when filters are available. Check empty, focused and populated states before shipping changes.
+
+- Use compact density throughout the workspace, with Sales history and Sale details as references. Use `MkSpace.pagePadding` (14px horizontal, 12px vertical), default `MkPanel` padding (12px) and `MkStack` gap (8px), 4px label gaps and 12px section gaps. Use the shared 14px heading, 13px body and 11–12px secondary typography. Preserve authentication spacing, shared controls, prominent payment amounts, scalable Myanmar text and accessible touch targets.
+
+- Use the same control for the same filter across Flutter screens. Reuse MkFilterChoices radio rows for payment method, category, sort order, direction and status. Use _filterMethods and _FilterDates in lib/features/transactions/filter_fields.dart for shared payment choices, date presets, Custom range and From/To fields. Keep Reset and Apply side by side. Use showMkFilterDrawer and return the reset result immediately so the closing animation finishes before refreshing the list. Preserve each module's default filters and API parameter names.
+
+- Use the shared borderless `MkEmptyState` for every empty list, picker and history. This is a user-approved visual override. Follow the empty list rules in `docs/design-system.md`. Show one placeholder per settled list, keep loading separate, and preserve existing permissions, translations, refresh and Back behavior. Include the rule in future handoffs.

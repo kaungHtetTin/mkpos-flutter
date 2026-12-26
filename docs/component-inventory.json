@@ -1,0 +1,1844 @@
+{
+  "reviewDate": "2026-12-09",
+  "scope": "Existing Capacitor mobile JSX source and shared controls; export/usage scan supplemented by the design-system inventory. Not a business feature-parity certification.",
+  "sharedControlUsage": {
+    "Button": 510,
+    "Input": 185,
+    "IconButton": 136,
+    "Select": 67,
+    "MobileSheet": 45,
+    "PageAppBar": 40,
+    "MobileNotice": 37,
+    "Textarea": 35,
+    "Field": 32,
+    "EndlessListFooter": 32,
+    "Radio": 32,
+    "SearchInput": 29,
+    "MobileFilterPanel": 28,
+    "MobileDeleteSheet": 25,
+    "MobileFilterToggle": 23,
+    "InputGroup": 22,
+    "Checkbox": 21,
+    "FloatingActionButton": 12,
+    "MobileFilterActions": 8,
+    "Switch": 8,
+    "Badge": 4,
+    "ProfileAvatar": 3,
+    "SwipeRefreshShell": 1
+  },
+  "sourceFiles": [
+    {
+      "source": "mobile/src/access/AccessReferenceParts.jsx",
+      "exports": [
+        "AccessPermissionGroups",
+        "AccessPasswordField",
+        "AccessDenied"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 2,
+        "IconButton": 1,
+        "Input": 1,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/access/AccessScreen.jsx",
+      "exports": [
+        "AccessScreen"
+      ],
+      "localComponents": [
+        "AccessHeader",
+        "Field",
+        "RoleFormPage",
+        "StaffFormPage",
+        "PasswordPage",
+        "AccessScreenContent"
+      ],
+      "sharedUsage": {
+        "Button": 13,
+        "IconButton": 4,
+        "FloatingActionButton": 1,
+        "Input": 3,
+        "Checkbox": 1,
+        "Select": 1,
+        "InputGroup": 3,
+        "Field": 4,
+        "MobileNotice": 1,
+        "MobileSheet": 1,
+        "MobileDeleteSheet": 1,
+        "EndlessListFooter": 1,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/ai/AiAssistantPage.jsx",
+      "exports": [
+        "AiAssistantPage"
+      ],
+      "localComponents": [
+        "AiAssistantPageContent"
+      ],
+      "sharedUsage": {
+        "Button": 4,
+        "IconButton": 5,
+        "Input": 1,
+        "Textarea": 1,
+        "MobileFilterPanel": 1,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/ai/AssistantIntroduction.jsx",
+      "exports": [
+        "AssistantIntroduction"
+      ],
+      "localComponents": [],
+      "sharedUsage": {}
+    },
+    {
+      "source": "mobile/src/ai/AssistantQuotaAvatar.jsx",
+      "exports": [
+        "AssistantQuotaReset",
+        "AssistantQuotaAvatar"
+      ],
+      "localComponents": [],
+      "sharedUsage": {}
+    },
+    {
+      "source": "mobile/src/ai/AssistantReply.jsx",
+      "exports": [
+        "AssistantReply"
+      ],
+      "localComponents": [
+        "ReportTable",
+        "ChecklistItem",
+        "ScreenLink"
+      ],
+      "sharedUsage": {
+        "Input": 1
+      }
+    },
+    {
+      "source": "mobile/src/ai/AssistantSubscriptionNotice.jsx",
+      "exports": [
+        "AssistantSubscriptionNotice"
+      ],
+      "localComponents": [],
+      "sharedUsage": {}
+    },
+    {
+      "source": "mobile/src/ai/AttachmentPreview.jsx",
+      "exports": [
+        "AttachmentPreview"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "IconButton": 1
+      }
+    },
+    {
+      "source": "mobile/src/ai/BillingRequests.jsx",
+      "exports": [
+        "BillingRequests"
+      ],
+      "localComponents": [
+        "BillingForm"
+      ],
+      "sharedUsage": {
+        "Input": 1,
+        "Select": 3,
+        "Textarea": 1
+      }
+    },
+    {
+      "source": "mobile/src/ai/BusinessActions.jsx",
+      "exports": [
+        "BusinessActions"
+      ],
+      "localComponents": [
+        "LineItems"
+      ],
+      "sharedUsage": {
+        "Input": 5,
+        "Select": 1,
+        "Textarea": 1
+      }
+    },
+    {
+      "source": "mobile/src/ai/ErrorReportContact.jsx",
+      "exports": [
+        "ErrorReportContactPage",
+        "ErrorReportContactPrompt"
+      ],
+      "localComponents": [
+        "ErrorReportContactForm"
+      ],
+      "sharedUsage": {
+        "Button": 5,
+        "IconButton": 1,
+        "Input": 3,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/app/App.jsx",
+      "exports": [],
+      "localComponents": [
+        "AuthLoading",
+        "OfflineUnavailable"
+      ],
+      "sharedUsage": {
+        "Button": 2,
+        "IconButton": 1
+      }
+    },
+    {
+      "source": "mobile/src/app/AuthLocaleToggle.jsx",
+      "exports": [
+        "AuthLocaleToggle"
+      ],
+      "localComponents": [],
+      "sharedUsage": {}
+    },
+    {
+      "source": "mobile/src/app/AuthReferenceParts.jsx",
+      "exports": [
+        "AuthPageHeader",
+        "AuthStorefront",
+        "AuthBrandHero",
+        "AuthSessionLoading"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "IconButton": 1
+      }
+    },
+    {
+      "source": "mobile/src/app/AuthScreen.jsx",
+      "exports": [
+        "AuthScreen"
+      ],
+      "localComponents": [
+        "TextField",
+        "PasswordField",
+        "LoginForm",
+        "SignupForm",
+        "AuthScreenContent"
+      ],
+      "sharedUsage": {
+        "Button": 2,
+        "IconButton": 1,
+        "Input": 2,
+        "Checkbox": 1,
+        "InputGroup": 2
+      }
+    },
+    {
+      "source": "mobile/src/app/PasswordResetForm.jsx",
+      "exports": [
+        "PasswordResetForm"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 5,
+        "Input": 1
+      }
+    },
+    {
+      "source": "mobile/src/billing/BillingReferenceParts.jsx",
+      "exports": [
+        "BillingHeader",
+        "BillingSection",
+        "BillingAccount",
+        "BillingPlanSummary",
+        "BillingInstructions",
+        "BillingProof"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "IconButton": 3,
+        "Input": 1,
+        "Radio": 1,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/billing/BillingScreen.jsx",
+      "exports": [
+        "BillingContacts",
+        "BillingScreen"
+      ],
+      "localComponents": [
+        "PaymentPendingPage",
+        "PaymentRequestPage",
+        "BillingScreenContent"
+      ],
+      "sharedUsage": {
+        "Button": 11,
+        "Input": 1,
+        "Radio": 1,
+        "Textarea": 1,
+        "MobileNotice": 2,
+        "MobileSheet": 1,
+        "EndlessListFooter": 1
+      }
+    },
+    {
+      "source": "mobile/src/billing/SubscriptionAlerts.jsx",
+      "exports": [
+        "SubscriptionAlerts"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 1,
+        "IconButton": 1
+      }
+    },
+    {
+      "source": "mobile/src/chat/ChatAlerts.jsx",
+      "exports": [
+        "ChatAlerts"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 1,
+        "IconButton": 1
+      }
+    },
+    {
+      "source": "mobile/src/components/AccountPaymentForm.jsx",
+      "exports": [
+        "AccountPaymentForm"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 3,
+        "Input": 1,
+        "Radio": 1,
+        "Select": 2,
+        "Textarea": 1,
+        "InputGroup": 1
+      }
+    },
+    {
+      "source": "mobile/src/components/AdminAuthorizationDialog.jsx",
+      "exports": [
+        "AdminAuthorizationDialog"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 2,
+        "Input": 1,
+        "Checkbox": 1,
+        "MobileSheet": 1
+      }
+    },
+    {
+      "source": "mobile/src/components/AppVariantRecommendation.jsx",
+      "exports": [
+        "AppVariantRecommendation"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 2,
+        "MobileSheet": 1
+      }
+    },
+    {
+      "source": "mobile/src/components/Controls.jsx",
+      "exports": [
+        "Button",
+        "IconButton",
+        "FloatingActionButton",
+        "Input",
+        "Checkbox",
+        "Radio",
+        "Switch",
+        "Select",
+        "Textarea",
+        "InputGroup",
+        "FieldShell",
+        "ChoiceGroup",
+        "Badge",
+        "Field",
+        "SearchInput"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 1,
+        "IconButton": 2,
+        "Input": 4
+      }
+    },
+    {
+      "source": "mobile/src/components/CsvExportButton.jsx",
+      "exports": [
+        "CsvExportButton"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "IconButton": 1
+      }
+    },
+    {
+      "source": "mobile/src/components/DateRangeChoices.jsx",
+      "exports": [
+        "DateRangeChoices"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Radio": 1
+      }
+    },
+    {
+      "source": "mobile/src/components/MobilePrimitives.jsx",
+      "exports": [
+        "MobileField",
+        "MobileNotice",
+        "MobileFilterToggle",
+        "MobileFilterPanel",
+        "MobileFilterResetButton",
+        "MobileFilterActions",
+        "MobileSheet",
+        "MobileDeleteSheet",
+        "EndlessListFooter"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 7,
+        "IconButton": 3,
+        "Field": 1,
+        "MobileSheet": 1
+      }
+    },
+    {
+      "source": "mobile/src/components/PrintStatusNotice.jsx",
+      "exports": [
+        "PrintStatusNotice"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "MobileNotice": 1
+      }
+    },
+    {
+      "source": "mobile/src/components/ProfileAvatar.jsx",
+      "exports": [
+        "ProfileAvatar"
+      ],
+      "localComponents": [],
+      "sharedUsage": {}
+    },
+    {
+      "source": "mobile/src/customers/CustomerReferenceParts.jsx",
+      "exports": [
+        "CustomerReferenceHeader",
+        "CustomerReferenceSale",
+        "CustomerReferencePayment",
+        "CustomerBalanceChoices"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 2,
+        "IconButton": 2,
+        "FloatingActionButton": 1,
+        "Radio": 1,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/customers/CustomersScreen.jsx",
+      "exports": [
+        "CustomerForm",
+        "CustomersScreen"
+      ],
+      "localComponents": [
+        "CustomerSkeleton",
+        "CustomersScreenContent"
+      ],
+      "sharedUsage": {
+        "Button": 21,
+        "IconButton": 3,
+        "Input": 5,
+        "Select": 1,
+        "Textarea": 3,
+        "SearchInput": 2,
+        "MobileNotice": 4,
+        "MobileFilterToggle": 2,
+        "MobileFilterPanel": 2,
+        "MobileSheet": 3,
+        "MobileDeleteSheet": 3,
+        "EndlessListFooter": 3
+      }
+    },
+    {
+      "source": "mobile/src/expenses/ExpensesScreen.jsx",
+      "exports": [
+        "ExpensesScreen"
+      ],
+      "localComponents": [
+        "ExpenseForm",
+        "ExpensesScreenContent"
+      ],
+      "sharedUsage": {
+        "Button": 10,
+        "IconButton": 2,
+        "FloatingActionButton": 1,
+        "Input": 7,
+        "Radio": 3,
+        "Select": 1,
+        "Textarea": 1,
+        "InputGroup": 3,
+        "SearchInput": 1,
+        "MobileNotice": 2,
+        "MobileFilterToggle": 1,
+        "MobileFilterPanel": 1,
+        "MobileSheet": 1,
+        "MobileDeleteSheet": 1,
+        "EndlessListFooter": 1,
+        "PageAppBar": 2
+      }
+    },
+    {
+      "source": "mobile/src/localization/LanguageToggle.jsx",
+      "exports": [
+        "LanguageToggle"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 1
+      }
+    },
+    {
+      "source": "mobile/src/localization/LocaleProvider.jsx",
+      "exports": [
+        "LocaleProvider"
+      ],
+      "localComponents": [],
+      "sharedUsage": {}
+    },
+    {
+      "source": "mobile/src/localization/ModuleLocalizationBoundary.jsx",
+      "exports": [
+        "ModuleLocalizationBoundary"
+      ],
+      "localComponents": [],
+      "sharedUsage": {}
+    },
+    {
+      "source": "mobile/src/navigation/AppBarAction.jsx",
+      "exports": [
+        "AppBarAction"
+      ],
+      "localComponents": [],
+      "sharedUsage": {}
+    },
+    {
+      "source": "mobile/src/navigation/AppBarMenu.jsx",
+      "exports": [
+        "AppBarMenu"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "IconButton": 3
+      }
+    },
+    {
+      "source": "mobile/src/navigation/AppShell.jsx",
+      "exports": [
+        "AppShell"
+      ],
+      "localComponents": [
+        "DrawerLanguage"
+      ],
+      "sharedUsage": {
+        "Button": 2,
+        "IconButton": 3,
+        "SwipeRefreshShell": 1
+      }
+    },
+    {
+      "source": "mobile/src/navigation/ModulePlaceholder.jsx",
+      "exports": [
+        "ModulePlaceholder"
+      ],
+      "localComponents": [
+        "ModulePlaceholderContent"
+      ],
+      "sharedUsage": {}
+    },
+    {
+      "source": "mobile/src/navigation/PageAppBar.jsx",
+      "exports": [
+        "PageAppBar"
+      ],
+      "localComponents": [],
+      "sharedUsage": {}
+    },
+    {
+      "source": "mobile/src/navigation/RetainedViews.jsx",
+      "exports": [
+        "RetainedViews"
+      ],
+      "localComponents": [
+        "RetainedFrame"
+      ],
+      "sharedUsage": {}
+    },
+    {
+      "source": "mobile/src/navigation/SwipeRefreshShell.jsx",
+      "exports": [
+        "SwipeRefreshShell"
+      ],
+      "localComponents": [],
+      "sharedUsage": {}
+    },
+    {
+      "source": "mobile/src/offline/MobileOfflineCacheAgent.jsx",
+      "exports": [
+        "MobileOfflineCacheAgent"
+      ],
+      "localComponents": [],
+      "sharedUsage": {}
+    },
+    {
+      "source": "mobile/src/products/LocalProductImportReview.jsx",
+      "exports": [
+        "LocalProductImportReview"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 1,
+        "Select": 1
+      }
+    },
+    {
+      "source": "mobile/src/products/MarketplaceCategorySelect.jsx",
+      "exports": [
+        "MarketplaceCategorySelect"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 1,
+        "Select": 1,
+        "Field": 1
+      }
+    },
+    {
+      "source": "mobile/src/products/ProductBarcodeScanner.jsx",
+      "exports": [
+        "ProductBarcodeScanner"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 2,
+        "Input": 1,
+        "MobileSheet": 1
+      }
+    },
+    {
+      "source": "mobile/src/products/ProductImportPage.jsx",
+      "exports": [
+        "ProductImportPage"
+      ],
+      "localComponents": [
+        "More"
+      ],
+      "sharedUsage": {
+        "Button": 9,
+        "Input": 1
+      }
+    },
+    {
+      "source": "mobile/src/products/ProductImportRowHeading.jsx",
+      "exports": [
+        "ProductImportRowHeading"
+      ],
+      "localComponents": [],
+      "sharedUsage": {}
+    },
+    {
+      "source": "mobile/src/products/ProductPhoto.jsx",
+      "exports": [
+        "ProductPhoto"
+      ],
+      "localComponents": [],
+      "sharedUsage": {}
+    },
+    {
+      "source": "mobile/src/products/ProductPhotoCamera.jsx",
+      "exports": [
+        "ProductPhotoCamera"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 2,
+        "MobileSheet": 1
+      }
+    },
+    {
+      "source": "mobile/src/products/ProductPhotoField.jsx",
+      "exports": [
+        "ProductPhotoField"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 10,
+        "IconButton": 1,
+        "Input": 2,
+        "MobileSheet": 1
+      }
+    },
+    {
+      "source": "mobile/src/products/ProductReferenceForm.jsx",
+      "exports": [
+        "ProductReferenceForm"
+      ],
+      "localComponents": [
+        "FormField"
+      ],
+      "sharedUsage": {
+        "Button": 5,
+        "IconButton": 1,
+        "Input": 4,
+        "Select": 1,
+        "Textarea": 1,
+        "InputGroup": 1
+      }
+    },
+    {
+      "source": "mobile/src/products/ProductReferenceParts.jsx",
+      "exports": [
+        "ProductReferenceHeader",
+        "ProductReferenceProfile",
+        "ProductUnitInput"
+      ],
+      "localComponents": [
+        "LocalPhoto"
+      ],
+      "sharedUsage": {
+        "Button": 1,
+        "IconButton": 1,
+        "Input": 1,
+        "InputGroup": 1,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/products/ProductReferenceStock.jsx",
+      "exports": [
+        "ProductReferenceStock"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 4,
+        "IconButton": 1,
+        "Input": 1
+      }
+    },
+    {
+      "source": "mobile/src/products/ProductsScreen.jsx",
+      "exports": [
+        "ProductsScreen"
+      ],
+      "localComponents": [
+        "Sheet",
+        "BarcodePreview",
+        "LoadingCards",
+        "EndlessFooter",
+        "StockStatusContent",
+        "SummaryCard",
+        "ProductCard",
+        "DeleteFeedback",
+        "BulkProductDeleteSheet",
+        "ProductsScreenContent"
+      ],
+      "sharedUsage": {
+        "Button": 20,
+        "IconButton": 10,
+        "FloatingActionButton": 1,
+        "Input": 2,
+        "Checkbox": 4,
+        "Radio": 3,
+        "Select": 2,
+        "Field": 2,
+        "SearchInput": 2,
+        "MobileNotice": 1,
+        "MobileFilterToggle": 1,
+        "MobileFilterPanel": 2,
+        "MobileSheet": 1,
+        "MobileDeleteSheet": 2
+      }
+    },
+    {
+      "source": "mobile/src/products/ProductUnitFields.jsx",
+      "exports": [
+        "ProductUnitSetup",
+        "ProductStockCostFields"
+      ],
+      "localComponents": [
+        "UnitField"
+      ],
+      "sharedUsage": {
+        "Input": 5,
+        "Select": 1
+      }
+    },
+    {
+      "source": "mobile/src/purchases/PurchaseReferenceDetail.jsx",
+      "exports": [
+        "PurchaseReferenceDetail"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 2
+      }
+    },
+    {
+      "source": "mobile/src/purchases/PurchaseReferenceForm.jsx",
+      "exports": [
+        "PurchaseReferenceForm"
+      ],
+      "localComponents": [
+        "PurchaseWarningReview"
+      ],
+      "sharedUsage": {
+        "Button": 12,
+        "IconButton": 3,
+        "Input": 3,
+        "Select": 3,
+        "Textarea": 2,
+        "SearchInput": 1,
+        "MobileFilterToggle": 1,
+        "MobileFilterPanel": 1
+      }
+    },
+    {
+      "source": "mobile/src/purchases/PurchaseReferenceParts.jsx",
+      "exports": [
+        "PurchaseDateInput",
+        "PurchaseReferenceHeader",
+        "PurchaseReferenceProgress",
+        "PurchaseSupplierSummary",
+        "PurchaseReferenceLine",
+        "PurchaseReferenceItems"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 4,
+        "IconButton": 2,
+        "Input": 1,
+        "Select": 1,
+        "InputGroup": 1,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/purchases/PurchasesScreen.jsx",
+      "exports": [
+        "PurchasesScreen"
+      ],
+      "localComponents": [
+        "Field",
+        "Sheet",
+        "EndlessFooter",
+        "Notice",
+        "SupplierPicker",
+        "PurchasesScreenContent"
+      ],
+      "sharedUsage": {
+        "Button": 16,
+        "IconButton": 4,
+        "FloatingActionButton": 1,
+        "Input": 4,
+        "Radio": 3,
+        "Select": 1,
+        "Field": 2,
+        "SearchInput": 2,
+        "MobileFilterToggle": 1,
+        "MobileFilterPanel": 1,
+        "MobileSheet": 1,
+        "MobileDeleteSheet": 2
+      }
+    },
+    {
+      "source": "mobile/src/reports/ProductSalesReport.jsx",
+      "exports": [
+        "ProductSalesReport"
+      ],
+      "localComponents": [
+        "ProductSalesContent"
+      ],
+      "sharedUsage": {
+        "Button": 3,
+        "IconButton": 1,
+        "Input": 2,
+        "Select": 2,
+        "Field": 4,
+        "SearchInput": 1,
+        "MobileNotice": 1,
+        "MobileFilterToggle": 1,
+        "MobileFilterPanel": 1,
+        "EndlessListFooter": 1,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/reports/ReportsScreen.jsx",
+      "exports": [
+        "ReportsScreen"
+      ],
+      "localComponents": [
+        "ReportMetric",
+        "ReportHeading",
+        "ReportValue",
+        "RankList",
+        "SalesBarChart",
+        "ReportDateField",
+        "ReportsScreenContent"
+      ],
+      "sharedUsage": {
+        "Button": 7,
+        "IconButton": 1,
+        "Input": 1,
+        "Field": 1,
+        "MobileNotice": 1,
+        "MobileFilterToggle": 1,
+        "MobileFilterPanel": 1,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/sell/CartLineFrame.jsx",
+      "exports": [
+        "CartLineFrame"
+      ],
+      "localComponents": [],
+      "sharedUsage": {}
+    },
+    {
+      "source": "mobile/src/sell/OfflineSalesPage.jsx",
+      "exports": [
+        "OfflineSalesPage"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 9,
+        "IconButton": 2,
+        "Select": 1,
+        "MobileNotice": 1,
+        "MobileSheet": 2,
+        "EndlessListFooter": 1,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/sell/SaleScreen.jsx",
+      "exports": [
+        "CustomerPicker",
+        "SaleScreen"
+      ],
+      "localComponents": [
+        "RetailSaleHeading",
+        "SaleLoadingCards",
+        "NewCheckoutCustomer",
+        "SalePriceAlert",
+        "ProductStep",
+        "QuantityStep",
+        "SellSaleComplete",
+        "CheckoutStep"
+      ],
+      "sharedUsage": {
+        "Button": 24,
+        "IconButton": 8,
+        "Input": 5,
+        "Radio": 4,
+        "Select": 1,
+        "Textarea": 1,
+        "InputGroup": 3,
+        "Field": 1,
+        "SearchInput": 2,
+        "MobileNotice": 4,
+        "MobileFilterToggle": 1,
+        "MobileFilterPanel": 1,
+        "MobileFilterActions": 1,
+        "MobileSheet": 2,
+        "EndlessListFooter": 2,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/settings/AccountDeletion.jsx",
+      "exports": [
+        "AccountDeletionRequest",
+        "AccountDeletionPage"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 1,
+        "Input": 2,
+        "Textarea": 1,
+        "Field": 3
+      }
+    },
+    {
+      "source": "mobile/src/settings/BusinessTimezoneSettings.jsx",
+      "exports": [
+        "BusinessTimezoneSettings"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 3,
+        "Select": 1
+      }
+    },
+    {
+      "source": "mobile/src/settings/PrinterSettingsPage.jsx",
+      "exports": [
+        "PrinterSettingsPage"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 8,
+        "IconButton": 1,
+        "Input": 1,
+        "Radio": 1,
+        "Select": 2,
+        "MobileNotice": 1,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/settings/ReceiptPreview.jsx",
+      "exports": [
+        "ReceiptPreview"
+      ],
+      "localComponents": [],
+      "sharedUsage": {}
+    },
+    {
+      "source": "mobile/src/settings/SettingsAbout.jsx",
+      "exports": [
+        "SettingsAbout"
+      ],
+      "localComponents": [],
+      "sharedUsage": {}
+    },
+    {
+      "source": "mobile/src/settings/SettingsParts.jsx",
+      "exports": [
+        "SettingField",
+        "SettingsSection",
+        "SettingsToggle",
+        "SettingsChoices",
+        "SettingsPassword",
+        "SettingsSegments"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 1,
+        "IconButton": 1,
+        "Input": 1,
+        "Radio": 1,
+        "Switch": 1,
+        "InputGroup": 1,
+        "Field": 1
+      }
+    },
+    {
+      "source": "mobile/src/settings/SettingsScreen.jsx",
+      "exports": [
+        "SettingsScreen"
+      ],
+      "localComponents": [
+        "BarcodeLivePreview",
+        "PageHeader",
+        "PriceEditor",
+        "RestorePage",
+        "ResetDataPage",
+        "SettingsScreenContent"
+      ],
+      "sharedUsage": {
+        "Button": 34,
+        "IconButton": 3,
+        "FloatingActionButton": 1,
+        "Input": 28,
+        "Checkbox": 1,
+        "Select": 2,
+        "Textarea": 2,
+        "MobileNotice": 3,
+        "MobileSheet": 2,
+        "MobileDeleteSheet": 2,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/setup/BusinessSetup.jsx",
+      "exports": [
+        "BusinessSetup"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 9,
+        "IconButton": 3,
+        "Input": 8,
+        "Select": 1,
+        "Textarea": 1,
+        "Field": 8,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/OrderAlerts.jsx",
+      "exports": [
+        "OrderAlerts"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 1,
+        "IconButton": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/OrderCard.jsx",
+      "exports": [
+        "OrderBadge",
+        "OrderCard"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 1,
+        "Badge": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/OrderCountBadge.jsx",
+      "exports": [
+        "OrderCountBadge"
+      ],
+      "localComponents": [],
+      "sharedUsage": {}
+    },
+    {
+      "source": "mobile/src/shop/OrderRoadmap.jsx",
+      "exports": [
+        "OrderRoadmap"
+      ],
+      "localComponents": [],
+      "sharedUsage": {}
+    },
+    {
+      "source": "mobile/src/shop/OwnerActivityAlerts.jsx",
+      "exports": [
+        "OwnerActivityAlerts"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 1,
+        "IconButton": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/SalesAiUsageCharts.jsx",
+      "exports": [
+        "SalesAiUsageCharts"
+      ],
+      "localComponents": [
+        "UsageChart"
+      ],
+      "sharedUsage": {}
+    },
+    {
+      "source": "mobile/src/shop/SalesTelegramPage.jsx",
+      "exports": [
+        "SalesTelegramPage"
+      ],
+      "localComponents": [
+        "Header",
+        "GroupForm"
+      ],
+      "sharedUsage": {
+        "Button": 11,
+        "IconButton": 2,
+        "Input": 10,
+        "Select": 1,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/ShopCatalog.jsx",
+      "exports": [
+        "ShopCatalog",
+        "ShopPublicationForm",
+        "CatalogHeader",
+        "CatalogSubscriptionGate"
+      ],
+      "localComponents": [
+        "PublicationPhoto"
+      ],
+      "sharedUsage": {
+        "Button": 12,
+        "IconButton": 1,
+        "Input": 1,
+        "Checkbox": 3,
+        "Select": 3,
+        "Textarea": 1,
+        "SearchInput": 1,
+        "MobileFilterToggle": 1,
+        "MobileFilterPanel": 1,
+        "MobileFilterActions": 1,
+        "MobileSheet": 1,
+        "EndlessListFooter": 1,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/ShopChat.jsx",
+      "exports": [
+        "ShopChatInbox",
+        "ShopConversation"
+      ],
+      "localComponents": [
+        "SharedProduct",
+        "ChatPresence",
+        "ChatProductPicker",
+        "ChatInboxHeader",
+        "ChatProductImage"
+      ],
+      "sharedUsage": {
+        "Button": 6,
+        "IconButton": 6,
+        "Input": 1,
+        "Switch": 1,
+        "Select": 1,
+        "Textarea": 1,
+        "SearchInput": 2,
+        "MobileFilterToggle": 1,
+        "MobileFilterPanel": 1,
+        "MobileFilterActions": 1,
+        "MobileSheet": 1,
+        "EndlessListFooter": 2,
+        "PageAppBar": 2,
+        "ProfileAvatar": 2
+      }
+    },
+    {
+      "source": "mobile/src/shop/ShopConfiguration.jsx",
+      "exports": [
+        "ShopConfigurationList",
+        "ShopConfigurationForm",
+        "ShopContactsHeader",
+        "ShopDeliveryHeader"
+      ],
+      "localComponents": [
+        "ContactPlatformIcon"
+      ],
+      "sharedUsage": {
+        "Button": 4,
+        "IconButton": 5,
+        "FloatingActionButton": 2,
+        "Input": 4,
+        "Select": 1,
+        "MobileDeleteSheet": 2,
+        "EndlessListFooter": 2,
+        "PageAppBar": 2
+      }
+    },
+    {
+      "source": "mobile/src/shop/ShopCover.jsx",
+      "exports": [
+        "ShopCoverHeader",
+        "ShopCover"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 5,
+        "IconButton": 1,
+        "Input": 1,
+        "MobileDeleteSheet": 1,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/ShopCustomerCredit.jsx",
+      "exports": [
+        "ShopCustomerCredit"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 4,
+        "Input": 1,
+        "Radio": 2,
+        "MobileSheet": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/ShopCustomers.jsx",
+      "exports": [
+        "ShopCustomers",
+        "ShopCustomerDetail",
+        "ShopCustomerAction"
+      ],
+      "localComponents": [
+        "CustomerHistory",
+        "BuyerBadge",
+        "ShopCustomerCard",
+        "BuyerProfile",
+        "BuyerStatistics",
+        "ShopBuyerHeader"
+      ],
+      "sharedUsage": {
+        "Button": 9,
+        "IconButton": 1,
+        "Input": 2,
+        "Radio": 1,
+        "Select": 2,
+        "Textarea": 1,
+        "SearchInput": 2,
+        "MobileNotice": 2,
+        "MobileFilterToggle": 2,
+        "MobileFilterPanel": 2,
+        "MobileFilterActions": 2,
+        "MobileSheet": 2,
+        "EndlessListFooter": 2,
+        "PageAppBar": 1,
+        "ProfileAvatar": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/ShopDatePresets.jsx",
+      "exports": [
+        "ShopDatePresets"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Select": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/ShopFulfillment.jsx",
+      "exports": [
+        "ShopFulfillment"
+      ],
+      "localComponents": [
+        "FulfillmentInput"
+      ],
+      "sharedUsage": {
+        "Button": 1,
+        "IconButton": 1,
+        "Input": 1,
+        "Textarea": 1,
+        "InputGroup": 1,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/ShopLocation.jsx",
+      "exports": [
+        "ShopLocation",
+        "ShopLocationGate"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 2,
+        "IconButton": 1,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/ShopLogo.jsx",
+      "exports": [
+        "ShopLogoHeader",
+        "ShopLogo"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 5,
+        "IconButton": 1,
+        "Input": 1,
+        "MobileDeleteSheet": 1,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/ShopMethods.jsx",
+      "exports": [
+        "ShopMethodsHeader",
+        "ShopMethodsList",
+        "ShopMethodFields"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 2,
+        "IconButton": 2,
+        "FloatingActionButton": 1,
+        "Input": 2,
+        "Radio": 1,
+        "Switch": 1,
+        "Textarea": 1,
+        "MobileSheet": 1,
+        "MobileDeleteSheet": 1,
+        "EndlessListFooter": 1,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/ShopOrderPresentation.jsx",
+      "exports": [
+        "ShopOrdersHeader",
+        "OrderUnavailable",
+        "OrderItemPhoto",
+        "OrderActionSummary",
+        "OrderReceivingAccount",
+        "OrderContextLink"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 3,
+        "IconButton": 1,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/ShopOrders.jsx",
+      "exports": [
+        "ShopOrders",
+        "ShopOrderDetail",
+        "ShopOrderAction",
+        "ShopRequestReview"
+      ],
+      "localComponents": [
+        "OrderPanel",
+        "ShopOrderActionForm",
+        "ShopRequestedChanges",
+        "ShopRequestReviewForm"
+      ],
+      "sharedUsage": {
+        "Button": 14,
+        "IconButton": 1,
+        "Input": 4,
+        "Checkbox": 3,
+        "Radio": 1,
+        "Switch": 1,
+        "Select": 3,
+        "Textarea": 3,
+        "SearchInput": 1,
+        "MobileNotice": 1,
+        "MobileFilterToggle": 1,
+        "MobileFilterPanel": 1,
+        "MobileSheet": 3,
+        "EndlessListFooter": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/ShopPrimitives.jsx",
+      "exports": [
+        "ShopBusy",
+        "ShopLoading",
+        "ShopErrorNotice",
+        "ShopLoadState",
+        "ShopField",
+        "ShopPrivateImage"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/ShopPromotions.jsx",
+      "exports": [
+        "PromotionHeader",
+        "ShopPromotions",
+        "ShopPromotionForm"
+      ],
+      "localComponents": [
+        "PromotionBadge",
+        "PromotionPhoto",
+        "PromotionRow",
+        "PromotionProductPicker",
+        "PromotionSection",
+        "PromotionEnabled",
+        "DiscountFields"
+      ],
+      "sharedUsage": {
+        "Button": 17,
+        "IconButton": 4,
+        "FloatingActionButton": 1,
+        "Input": 10,
+        "Checkbox": 2,
+        "Radio": 3,
+        "Switch": 1,
+        "Select": 3,
+        "SearchInput": 2,
+        "MobileFilterToggle": 1,
+        "MobileFilterPanel": 2,
+        "MobileFilterActions": 1,
+        "MobileSheet": 2,
+        "MobileDeleteSheet": 1,
+        "EndlessListFooter": 2,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/ShopReport.jsx",
+      "exports": [
+        "ShopReportHeader",
+        "ShopReport"
+      ],
+      "localComponents": [
+        "ShopReportMetric",
+        "Breakdown",
+        "ShopReportProducts",
+        "ShopReportMetricInfo"
+      ],
+      "sharedUsage": {
+        "Button": 8,
+        "IconButton": 2,
+        "Input": 1,
+        "Select": 2,
+        "InputGroup": 1,
+        "MobileNotice": 1,
+        "MobileFilterToggle": 1,
+        "MobileFilterPanel": 1,
+        "MobileFilterActions": 1,
+        "MobileSheet": 1,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/ShopReportCharts.jsx",
+      "exports": [
+        "ShopReportTrend"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/ShopReviews.jsx",
+      "exports": [
+        "ShopReviewHeader",
+        "ShopReviews",
+        "ShopReviewReply"
+      ],
+      "localComponents": [
+        "ReviewStars",
+        "ReviewContext",
+        "ReviewReplySnapshot",
+        "ReviewCard",
+        "ReviewFilterGroup"
+      ],
+      "sharedUsage": {
+        "Button": 4,
+        "IconButton": 2,
+        "Input": 1,
+        "Radio": 1,
+        "Textarea": 1,
+        "SearchInput": 1,
+        "MobileNotice": 1,
+        "MobileFilterToggle": 1,
+        "MobileFilterPanel": 1,
+        "MobileFilterActions": 1,
+        "EndlessListFooter": 1,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/ShopSalesAi.jsx",
+      "exports": [
+        "ShopSalesAi"
+      ],
+      "localComponents": [
+        "Header",
+        "Overview",
+        "Configure",
+        "History",
+        "Topup",
+        "Detail"
+      ],
+      "sharedUsage": {
+        "Button": 9,
+        "IconButton": 1,
+        "FloatingActionButton": 1,
+        "Input": 6,
+        "Switch": 1,
+        "Textarea": 4,
+        "Badge": 3,
+        "MobileDeleteSheet": 1,
+        "EndlessListFooter": 1,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/ShopScreen.jsx",
+      "exports": [
+        "ShopScreen"
+      ],
+      "localComponents": [
+        "ShopMenuItem"
+      ],
+      "sharedUsage": {
+        "Button": 5,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/ShopSetup.jsx",
+      "exports": [
+        "ShopSetup"
+      ],
+      "localComponents": [
+        "Branding"
+      ],
+      "sharedUsage": {
+        "Button": 9,
+        "IconButton": 2,
+        "Input": 3,
+        "Checkbox": 2,
+        "Switch": 1,
+        "Field": 3,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/ShopSetupProducts.jsx",
+      "exports": [
+        "ShopSetupProducts"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 2,
+        "Checkbox": 1,
+        "Field": 1,
+        "SearchInput": 1,
+        "EndlessListFooter": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/ShopStorefront.jsx",
+      "exports": [
+        "ShopBranding"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 3,
+        "Input": 1,
+        "MobileDeleteSheet": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/StorefrontSettings.jsx",
+      "exports": [
+        "ShopStorefrontHeader",
+        "ShopStorefront"
+      ],
+      "localComponents": [
+        "StorefrontSwitch",
+        "StorefrontSection",
+        "StorefrontHours"
+      ],
+      "sharedUsage": {
+        "Button": 2,
+        "IconButton": 1,
+        "Input": 4,
+        "Checkbox": 1,
+        "Switch": 1,
+        "Select": 1,
+        "Textarea": 2,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/shop/TelegramChatStatus.jsx",
+      "exports": [
+        "TelegramReceipt"
+      ],
+      "localComponents": [],
+      "sharedUsage": {}
+    },
+    {
+      "source": "mobile/src/subscription/TrialBanner.jsx",
+      "exports": [
+        "TrialBanner"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 1
+      }
+    },
+    {
+      "source": "mobile/src/suppliers/SupplierReferenceParts.jsx",
+      "exports": [
+        "SupplierReferenceHeader",
+        "SupplierAvatar",
+        "SupplierBalance",
+        "SupplierDirectoryCard",
+        "SupplierForm",
+        "SupplierPaymentForm",
+        "SupplierPurchaseCard",
+        "SupplierPaymentCard"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 5,
+        "IconButton": 4,
+        "FloatingActionButton": 1,
+        "Input": 1,
+        "Textarea": 1,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/suppliers/SuppliersScreen.jsx",
+      "exports": [
+        "SuppliersScreen"
+      ],
+      "localComponents": [
+        "SuppliersScreenContent"
+      ],
+      "sharedUsage": {
+        "Button": 20,
+        "IconButton": 1,
+        "Input": 2,
+        "Radio": 1,
+        "Select": 3,
+        "SearchInput": 3,
+        "MobileNotice": 3,
+        "MobileFilterToggle": 3,
+        "MobileFilterPanel": 3,
+        "MobileSheet": 3,
+        "MobileDeleteSheet": 3,
+        "EndlessListFooter": 3
+      }
+    },
+    {
+      "source": "mobile/src/transactions/PaymentReferenceParts.jsx",
+      "exports": [
+        "PaymentReferenceHeader",
+        "PaymentReferenceRow",
+        "PaymentReferenceSummary",
+        "PaymentReferenceFilters"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 2,
+        "IconButton": 3,
+        "Input": 2,
+        "Radio": 1,
+        "Select": 1,
+        "MobileFilterPanel": 1,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/transactions/PaymentTransactions.jsx",
+      "exports": [
+        "PaymentDeleteDialog",
+        "PaymentAccountPicker",
+        "PaymentReferenceEditor",
+        "PaymentHistoryTab",
+        "PaymentTransactions"
+      ],
+      "localComponents": [
+        "PaymentLoading"
+      ],
+      "sharedUsage": {
+        "Button": 13,
+        "Input": 1,
+        "Radio": 1,
+        "Select": 1,
+        "Textarea": 1,
+        "SearchInput": 2,
+        "MobileNotice": 1,
+        "MobileFilterToggle": 1,
+        "MobileSheet": 3,
+        "MobileDeleteSheet": 1,
+        "EndlessListFooter": 2
+      }
+    },
+    {
+      "source": "mobile/src/transactions/SalesHistoryScreen.jsx",
+      "exports": [
+        "SalesHistoryScreen"
+      ],
+      "localComponents": [],
+      "sharedUsage": {}
+    },
+    {
+      "source": "mobile/src/transactions/SalesPrintFailure.jsx",
+      "exports": [
+        "SalesPrintFailure"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 2,
+        "MobileSheet": 1
+      }
+    },
+    {
+      "source": "mobile/src/transactions/SalesReferenceFilters.jsx",
+      "exports": [
+        "SalesReferenceFilters"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 3,
+        "Input": 2,
+        "Select": 3,
+        "InputGroup": 2,
+        "MobileFilterPanel": 1
+      }
+    },
+    {
+      "source": "mobile/src/transactions/SalesReferenceParts.jsx",
+      "exports": [
+        "SalesReferenceHeader",
+        "SalesReferenceHistoryRow",
+        "SalesReferenceEditor",
+        "SalesReferenceDetail"
+      ],
+      "localComponents": [],
+      "sharedUsage": {
+        "Button": 10,
+        "IconButton": 6,
+        "Input": 5,
+        "Select": 2,
+        "InputGroup": 2,
+        "PageAppBar": 1
+      }
+    },
+    {
+      "source": "mobile/src/transactions/TransactionsScreen.jsx",
+      "exports": [
+        "TransactionsScreen"
+      ],
+      "localComponents": [
+        "TransactionActionCard",
+        "TransactionSkeletons",
+        "ProductPicker",
+        "SaleEditPage",
+        "PaymentEditPage",
+        "SaleDetailPage",
+        "TransactionsScreenContent"
+      ],
+      "sharedUsage": {
+        "Button": 27,
+        "IconButton": 3,
+        "Input": 7,
+        "Checkbox": 1,
+        "Select": 9,
+        "Textarea": 1,
+        "SearchInput": 3,
+        "MobileNotice": 6,
+        "MobileFilterToggle": 2,
+        "MobileFilterPanel": 3,
+        "MobileSheet": 6,
+        "MobileDeleteSheet": 2,
+        "EndlessListFooter": 3
+      }
+    }
+  ]
+}
