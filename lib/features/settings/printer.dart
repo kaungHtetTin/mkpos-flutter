@@ -36,8 +36,8 @@ extension _Printer on _SettingsState {
     listError = null;
     notice = null;
     errors.clear();
-    if (mode != 'system' && ['a4', 'a5'].contains(value('paper'))) {
-      draft['paper'] = '80mm';
+    if (!ReceiptPrinter.supportsPaper(mode, value('paper'))) {
+      draft['paper'] = ReceiptPrinter.defaults['paper'];
     }
     update('connection', mode);
     if (mode == 'bluetooth') unawaited(listPaired(reset: true));
@@ -131,16 +131,16 @@ extension _Printer on _SettingsState {
         small('Paper size'),
         choices('paper', {
           for (final e in _paper.entries)
-            if (e.key.endsWith('mm') ||
-                system && (e.key == 'a4' || !ReceiptPrinter.android))
-              e.key: e.value,
+            if (ReceiptPrinter.supportsPaper(mode, e.key)) e.key: e.value,
         }),
         if (system && ReceiptPrinter.android) ...[
           printerSwitch('color', 'Color output'),
           if (value('paper') == 'a4')
             printerSwitch('landscape', 'Landscape for A4 documents'),
           small(
-            'Choose the printer and number of copies in the Android print dialog.',
+            value('paper') == 'a5'
+                ? 'Choose an A5 printer or Save as PDF, then check that the paper size is A5.'
+                : 'Choose the printer and number of copies in the Android print dialog.',
           ),
         ],
         if (mode == 'tcp') ...[

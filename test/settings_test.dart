@@ -529,11 +529,37 @@ void main() {
     expect(writes.last['shop_title'], 'New title');
     expect(writes.last.containsKey('receipt_paper_size'), isFalse);
   });
+  testWidgets('A5 test print and receipt preview use the saved device paper', (
+    t,
+  ) async {
+    await fixture().launch(t, initialPath: '/settings/receipt', width: 360);
+    await t.enterText(input('shop_title'), 'A5 preview');
+    await button(t, 'Printer settings');
+    await tap(t, find.text('A5'));
+    await button(t, 'Check connection');
+    expect(calls.where((c) => c.method == 'print'), isEmpty);
+    await button(t, 'Test print');
+    final job = calls.singleWhere((c) => c.method == 'print');
+    expect(job.arguments['connection'], 'system');
+    expect(job.arguments['paper'], 'a5');
+    expect(job.arguments['html'], contains('size: A5;'));
+    await back(t);
+    await t.pump(const Duration(milliseconds: 400));
+    await t.pumpAndSettle();
+    expect(h.route(t), '/settings/receipt');
+    expect(find.text('A5 preview'), findsOneWidget);
+    expect(calls.last.method, 'preview');
+    expect(calls.last.arguments['paper'], 'a5');
+    expect(calls.last.arguments['html'], contains('Preview A5 preview'));
+    expect(writes, isEmpty);
+  });
   testWidgets(
     'Network check sends no receipt and local test saves only on device',
     (t) async {
       await fixture().launch(t, initialPath: '/settings/printer');
+      await tap(t, find.text('A5'));
       await tap(t, find.byKey(const ValueKey('printer-tcp')));
+      expect(find.text('A5'), findsNothing);
       await button(t, 'Check connection');
       expect(find.textContaining('Enter an IP address'), findsOneWidget);
       expect(calls, isEmpty);
@@ -542,6 +568,7 @@ void main() {
       expect(calls.single.method, 'check');
       expect(calls.single.arguments.containsKey('html'), isFalse);
       expect(calls.single.arguments['port'], 9100);
+      expect(calls.single.arguments['paper'], '80mm');
       await button(t, 'Test print');
       expect(calls.last.method, 'print');
       expect(calls.last.arguments['html'], contains('MKPOS PRINT TEST'));
@@ -554,6 +581,7 @@ void main() {
     (t) async {
       await fixture().launch(t, initialPath: '/settings/printer');
       await tap(t, find.byKey(const ValueKey('printer-bluetooth')));
+      expect(find.text('A5'), findsNothing);
       expect(calls.single.method, 'list');
       await button(t, 'Open pairing');
       await button(t, 'Refresh paired devices');

@@ -96,8 +96,12 @@ extension _Output on _SettingsState {
     final setup = section == 'printer';
     final profile = setup ? printerConfig() : await ReceiptPrinter.load();
     if (!current) return;
-    if (setup) await ReceiptPrinter.save(profile);
-    if (!current) return;
+    if (setup) {
+      await ReceiptPrinter.save(profile);
+      if (!current) return;
+      originalForm = _values();
+      dirty = false;
+    }
     final patch = setup ? <String, dynamic>{} : outputPatch();
     final result = setup
         ? localSample

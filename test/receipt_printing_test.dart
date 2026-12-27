@@ -67,12 +67,29 @@ void main() {
       throwsA(isA<ApiException>()),
     );
   });
+  test('A5 uses the portrait invoice layout even after landscape A4', () async {
+    final profile = ReceiptPrinter.validate({'paper': 'a5', 'landscape': true});
+    final doc = ReceiptPrinter.document(localSample, {}, profile);
+    expect(doc.paperWidth, 148);
+    expect(doc.contentWidth, 118);
+    expect(doc.landscape, isFalse);
+    final html = await doc.build();
+    expect(html, contains('@page { size: A5; margin: 0 0 18mm; }'));
+    expect(html, contains('receipt-shell receipt-document-paper has-table'));
+    expect(html, contains('မြန်မာစာ'));
+  });
   test('Rejects invalid printer settings before establishing a connection', () {
     for (final bad in [
       {'connection': 'bluetooth', 'address': 'invalid'},
       {'connection': 'tcp', 'host': 'https://pos.local'},
       {'connection': 'tcp', 'host': 'pos.local', 'port': '65536'},
       {'connection': 'tcp', 'host': 'pos.local', 'paper': 'a4'},
+      {'connection': 'tcp', 'host': 'pos.local', 'paper': 'a5'},
+      {
+        'connection': 'bluetooth',
+        'address': 'AA:BB:CC:DD:EE:FF',
+        'paper': 'a5',
+      },
       {'connection': 'tcp', 'host': 'pos.local', 'copies': '11'},
     ]) {
       expect(() => ReceiptPrinter.validate(bad), throwsA(isA<ApiException>()));

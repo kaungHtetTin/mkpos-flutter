@@ -36,6 +36,10 @@ class ReceiptPrinter {
     'bluetooth_mode': 'standard',
   };
 
+  static bool supportsPaper(String connection, String paper) =>
+      receiptWidths.containsKey(paper) &&
+      (connection == 'system' || paper.endsWith('mm'));
+
   static PrinterConfig validate(Map input) {
     final c = <String, dynamic>{
       for (final e in defaults.entries) e.key: input[e.key] ?? e.value,
@@ -45,9 +49,7 @@ class ReceiptPrinter {
         (!android && mode != 'system')) {
       throw const ApiException('Choose a supported connection.');
     }
-    if (!receiptWidths.containsKey(paper) ||
-        android && paper == 'a5' ||
-        mode != 'system' && paper == 'a4') {
+    if (paper is! String || !supportsPaper(mode, paper)) {
       throw const ApiException('Choose a supported paper size.');
     }
     c['host'] = c['host'].toString().trim();

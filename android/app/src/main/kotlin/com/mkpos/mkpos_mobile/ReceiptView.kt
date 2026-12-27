@@ -115,7 +115,7 @@ internal class ReceiptView(
                     return@evaluateJavascript
                 }
                 val ratio = cssHeight.toDouble() / metrics.getInt("width")
-                val dots = if (preview && profile.paper == "a4") 1000 else profile.dots
+                val dots = profile.dots
                 val height = ceil(ratio * dots).toInt()
                 if (height !in 1..16000 || (preview && height * dots > 6000000)) {
                     finish(error = "Receipt too long for this output. Use Android system printing.")
@@ -170,9 +170,10 @@ internal class ReceiptView(
     private fun systemPrint(v: WebView, cssHeight: Int) {
         val manager = activity.getSystemService(PrintManager::class.java)
         val attrs = PrintAttributes.Builder()
-        if (profile.paper == "a4") {
-            val a4 = PrintAttributes.MediaSize.ISO_A4
-            attrs.setMediaSize(if (profile.landscape) a4.asLandscape() else a4)
+        if (profile.documentPaper) {
+            val sheet = if (profile.paper == "a5") PrintAttributes.MediaSize.ISO_A5
+                else PrintAttributes.MediaSize.ISO_A4
+            attrs.setMediaSize(if (profile.landscape) sheet.asLandscape() else sheet)
         } else {
             val length = (cssHeight * 25.4 / 96).coerceIn(30.0, 1000.0)
             attrs.setMediaSize(PrintAttributes.MediaSize("MKPOS_RECEIPT", "MKPOS ${profile.width} mm",

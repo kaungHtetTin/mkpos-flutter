@@ -36,7 +36,12 @@ Future<void> exercise() async {
     await ReceiptPrinter.check(profile);
     verify(await jobs.moveNext() && jobs.current.isEmpty, 'Check wrote data');
     debugPrint('MKPRINT_SMOKE check passed');
-    for (final (paper, width) in [('58mm', 384), ('80mm', 576), ('a4', 1000)]) {
+    for (final (paper, width) in [
+      ('58mm', 384),
+      ('80mm', 576),
+      ('a5', 1000),
+      ('a4', 1000),
+    ]) {
       final png = await ReceiptPrinter.preview(localSample, {}, {
         ...ReceiptPrinter.defaults,
         'paper': paper,
@@ -107,6 +112,16 @@ Future<void> main() async {
   try {
     await exercise().timeout(const Duration(seconds: 70));
     status.value = 'Printer loopback passed';
+    if (const bool.fromEnvironment('CHECK_A5_DIALOG')) {
+      final result = await ReceiptPrinter.print(
+        localSample,
+        {},
+        profile: {'paper': 'a5'},
+        title: 'MKPOS A5 sample',
+        allowed: () => true,
+      );
+      debugPrint('MKPRINT_SMOKE A5 dialog $result');
+    }
   } catch (e) {
     debugPrint('MKPRINT_SMOKE FAIL $e');
     status.value = 'Printer loopback failed';

@@ -843,6 +843,7 @@ const nativeMessages = <String, String>{
       "ပရင်တာဆက်တင်များကို ဤစက်တွင်သာ သိမ်းပါသည်",
   "Color output": "ရောင်စုံပုံနှိပ်ရန်",
   "Landscape for A4 documents": "A4 စာရွက်ကို အလျားလိုက် ထုတ်ရန်",
+  "Choose an A5 printer or Save as PDF, then check that the paper size is A5.": "A5 ထုတ်နိုင်သည့် ပရင်တာ သို့မဟုတ် Save as PDF ကို ရွေးပြီး စာရွက်အရွယ် A5 ဖြစ်ကြောင်း စစ်ပါ။",
   "Choose the printer and number of copies in the Android print dialog.":
       "Android ပုံနှိပ်ဝင်းဒိုးတွင် ပရင်တာနှင့် စောင်ရေ ရွေးပါ",
   "Printer IP / hostname": "ပရင်တာ IP / စက်အမည်",

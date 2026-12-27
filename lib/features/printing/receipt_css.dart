@@ -72,7 +72,7 @@ extension on ReceiptDocument {
     .receipt-document-paper .receipt-items-table tr { break-inside: avoid; page-break-inside: avoid; }
     .receipt-document-paper .receipt-items-table th,
     .receipt-document-paper .receipt-items-table td {
-      padding: 2.2mm 2mm;
+      padding: 2.2mm ${paper == 'a5' ? '0.8mm' : '2mm'};
       border: .25mm solid #c8c8c8;
       text-align: left;
       vertical-align: top;

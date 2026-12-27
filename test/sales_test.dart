@@ -5,9 +5,12 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mkpos_mobile/core/ui/mk_ui.dart';
+import 'package:mkpos_mobile/features/printing/receipt_printer.dart';
 import 'package:mkpos_mobile/features/purchases/purchase_documents.dart';
 import 'package:mkpos_mobile/features/transactions/transactions.dart';
 
@@ -43,6 +46,7 @@ const sale = {
 
 class SalesFixture {
   final queries = <Map>[], writes = <Map>[];
+  Map<String, dynamic>? receipt;
   bool online = false, pin = false, paged = false;
   Future<void> launch(
     WidgetTester t, {
@@ -100,6 +104,7 @@ class SalesFixture {
         }
         if (path.endsWith('/sales/8')) return h.response(row);
         if (path.endsWith('/sales/8/receipt')) {
+          if (receipt != null) return h.response(receipt!);
           return h.response({'message': 'Receipt unavailable'}, 422);
         }
         if (path.endsWith('/products')) {
@@ -143,6 +148,33 @@ Future<void> capture(WidgetTester t, String name) async {
 
 void main() {
   useUiFonts();
+  testWidgets('Sale reprint uses saved A5 and keeps details on cancellation', (
+    t,
+  ) async {
+    FlutterSecureStorage.setMockInitialValues({});
+    await ReceiptPrinter.save({'paper': 'a5'});
+    final calls = <MethodCall>[];
+    final messenger = t.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(ReceiptPrinter.channel, (call) async {
+      calls.add(call);
+      return 'cancelled';
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(ReceiptPrinter.channel, null),
+    );
+    final f = SalesFixture()
+      ..receipt = {'sale': sale, 'paper_size': '80mm', 'text': 'Green tea'};
+    await f.launch(t);
+    await tap(t, find.text('INV-008'));
+    await button(t, 'Print receipt');
+    expect(calls.single.method, 'print');
+    expect(calls.single.arguments['title'], 'INV-008');
+    expect(calls.single.arguments['paper'], 'a5');
+    expect(calls.single.arguments['html'], contains('size: A5;'));
+    expect(find.byType(SaleRecord), findsOneWidget);
+    expect(f.queries, hasLength(1));
+    expect(f.writes, isEmpty);
+  });
   testWidgets(
     'Tablet product picker fits both edges without sideways scrolling',
     (t) async {

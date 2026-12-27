@@ -34,13 +34,22 @@ internal class PrintProfile(call: MethodCall) {
     val cut = call.argument<Boolean>("cut") ?: false
     val color = call.argument<Boolean>("color") ?: true
     val landscape = paper == "a4" && call.argument<Boolean>("landscape") == true
-    val dots = if (paper in listOf("50mm", "58mm")) 384 else 576
-    val width = if (paper == "a4") (if (landscape) 297 else 210) else paper.removeSuffix("mm").toIntOrNull() ?: 0
+    val documentPaper = paper == "a4" || paper == "a5"
+    val dots = when {
+        documentPaper -> 1000
+        paper in listOf("50mm", "58mm") -> 384
+        else -> 576
+    }
+    val width = when (paper) {
+        "a4" -> if (landscape) 297 else 210
+        "a5" -> 148
+        else -> paper.removeSuffix("mm").toIntOrNull() ?: 0
+    }
     val policy = ThermalTransfer.Policy.forConnection(connection, mode)
 
     init {
         require(connection in listOf("system", "bluetooth", "tcp"))
-        require(paper in listOf("50mm", "58mm", "80mm", "85mm") || (paper == "a4" && connection == "system"))
+        require(paper in listOf("50mm", "58mm", "80mm", "85mm") || (documentPaper && connection == "system"))
         require(mode in listOf("standard", "compatibility"))
         require(copies in 1..10 && port in 1..65535)
         if (connection == "tcp") require(host.matches(Regex("[a-zA-Z0-9][a-zA-Z0-9.-]{0,252}")))

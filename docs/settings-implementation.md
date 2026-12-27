@@ -35,7 +35,7 @@ Settings → Receipt edits the shop layout. Preview and Test use the server samp
 
 Settings → Printer stores a single profile on this device. Test print saves the profile and sends an offline sample. Check connection opens and closes the direct connection without printing. No automatic retry occurs if the connection fails.
 
-- Android print dialog supports PDF, thermal paper, and A4 with optional landscape and color. Select copies in Android.
+- For A5 receipts, choose Android print dialog / PDF → Paper size → A5 → Save printer. A5 uses a 148 × 210 mm portrait sheet with a centered 118 mm invoice. The dialog also supports thermal paper and A4 with optional landscape. Select copies in Android.
 - Network thermal uses raw ESC/POS TCP on a trusted network. The default port is 9100.
 - Bluetooth Classic uses a paired SPP device. Allow Nearby devices on Android 12 or later, pair in Settings and refresh. Compatibility mode slows transfers. BLE-only devices are unsupported.
 - Direct printing uses 384 dots for 50/58 mm or 576 dots for 80/85 mm, 1–10 copies and optional cutting. A successful send cannot confirm paper output. Check for partial output before retrying.
