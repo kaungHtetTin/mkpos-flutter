@@ -36,6 +36,62 @@ Future<void> exercise() async {
     await ReceiptPrinter.check(profile);
     verify(await jobs.moveNext() && jobs.current.isEmpty, 'Check wrote data');
     debugPrint('MKPRINT_SMOKE check passed');
+    for (final protocol in BarcodePrinter.protocols.keys) {
+      final result = await BarcodePrinter.print(
+        profile: {...profile, 'protocol': protocol},
+        settings: const {},
+        format: 'roll_40x30',
+        products: const [
+          {'name': 'Test ^XZ', 'barcode': '12345678'},
+        ],
+        copies: 2,
+        title: 'Local label test',
+        allowed: () => true,
+      );
+      verify(result == 'sent' && await jobs.moveNext(), 'Missing labels');
+      final bytes = jobs.current;
+      final raw = String.fromCharCodes(bytes);
+      final offset = protocol == 'escpos' ? 2 : 0;
+      final length = (bytes.length - offset) ~/ 2;
+      verify(
+        length > 9600 &&
+            raw.substring(offset, offset + length) ==
+                raw.substring(offset + length),
+        'Expected two matching labels',
+      );
+      switch (protocol) {
+        case 'tspl':
+          final start =
+              raw.indexOf('BITMAP 0,0,40,240,0,') +
+              'BITMAP 0,0,40,240,0,'.length;
+          verify(
+            raw.startsWith('SIZE 40.0 mm,30.0 mm') &&
+                raw.substring(start + 9600, length) == '\r\nPRINT 1,1\r\n',
+            'Invalid TSPL',
+          );
+          final row = bytes.sublist(start + 4000, start + 4040);
+          verify(
+            row.first == 255 && row.last == 255 && row.any((b) => b != 255),
+            'Empty TSPL barcode',
+          );
+        case 'zpl':
+          verify(
+            raw.startsWith('^XA^PW320^LL240') &&
+                raw.contains('^GFA,9600,9600,40,') &&
+                raw.endsWith('^FS^XZ'),
+            'Invalid ZPL',
+          );
+        case 'escpos':
+          verify(
+            length == 9608 &&
+                raw.startsWith(
+                  String.fromCharCodes([27, 64, 29, 118, 48, 0, 40, 0, 240, 0]),
+                ),
+            'Invalid ESC/POS',
+          );
+      }
+      debugPrint('MKPRINT_SMOKE $protocol two labels ${bytes.length} bytes');
+    }
     for (final (paper, width) in [
       ('58mm', 384),
       ('80mm', 576),

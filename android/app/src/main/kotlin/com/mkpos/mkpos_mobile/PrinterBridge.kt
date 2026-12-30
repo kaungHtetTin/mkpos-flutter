@@ -101,7 +101,7 @@ internal class PrinterBridge(private val activity: Activity, messenger: BinaryMe
                 return
             }
             val config = PrintProfile(call)
-            val needsBluetooth = method == "list" || (method in listOf("check","print") && config.connection == "bluetooth")
+            val needsBluetooth = method == "list" || (method in listOf("check","print","labels") && config.connection == "bluetooth")
             if (needsBluetooth && !permitted()) {
                 if (pending != null) return result.error("busy", "Finish the Bluetooth permission request first.", null)
                 pending = call to result
@@ -124,12 +124,17 @@ internal class PrinterBridge(private val activity: Activity, messenger: BinaryMe
                 preview?.start(call)
                 return
             }
-            if (method != "check" && method != "print") return result.notImplemented()
+            if (method !in listOf("check", "print", "labels")) return result.notImplemented()
             if (active != null) return result.error("busy", "Another print or connection check is active.", null)
             active = result
             if (method == "check") {
                 if (config.connection == "system") finish("Select your printer in the Android print dialog.", null)
                 else transfer(config, null)
+                return
+            }
+            if (method == "labels") {
+                require(config.connection != "system" && config.copies == 1)
+                transfer(config, LabelJob(call, config.policy.bandRows))
                 return
             }
             view = ReceiptView(activity, config, false) { data, error ->
@@ -158,7 +163,7 @@ internal class PrinterBridge(private val activity: Activity, messenger: BinaryMe
         socket = null
     }
 
-    private fun transfer(config: PrintProfile, frames: List<ByteArray>?) {
+    private fun transfer(config: PrintProfile, frames: Iterable<ByteArray>?) {
         worker.execute {
             val progress = ThermalTransfer.Progress(SystemClock::elapsedRealtime)
             val timeout = watchdog.scheduleAtFixedRate({
@@ -190,7 +195,7 @@ internal class PrinterBridge(private val activity: Activity, messenger: BinaryMe
                 val cause = when {
                     progress.expireIfStalled() -> "Printer connection stalled for 30 seconds."
                     e is IllegalStateException -> e.message ?: "Printer unavailable."
-                    else -> "Cannot connect. Check the printer address, pairing and ESC/POS support."
+                    else -> "Cannot connect. Check the printer address, pairing and printer settings."
                 }
                 error = cause + if (frames != null) " Output may be partial. Check the paper before retrying." else ""
             } finally {

@@ -8,7 +8,11 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 
 import '../../core/network/api_client.dart';
+import 'barcode_document.dart';
+import 'barcode_layout.dart';
 import 'receipt_document.dart';
+
+part 'barcode_printer.dart';
 
 typedef PrinterConfig = Map<String, dynamic>;
 

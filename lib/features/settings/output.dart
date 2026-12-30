@@ -97,10 +97,33 @@ extension _Output on _SettingsState {
     final profile = setup ? printerConfig() : await ReceiptPrinter.load();
     if (!current) return;
     if (setup) {
-      await ReceiptPrinter.save(profile);
+      await savePrinter(profile);
       if (!current) return;
       originalForm = _values();
       dirty = false;
+    }
+    if (setup && barcodePrinter) {
+      final status = await BarcodePrinter.print(
+        settings: const {},
+        format: profile['testFormat'],
+        profile: profile,
+        products: const [
+          {'name': 'MKPOS TEST', 'barcode': '12345678'},
+        ],
+        copies: 1,
+        title: 'MKPOS Barcode Test',
+        allowed: () => current && ModalRoute.of(context)?.isCurrent == true,
+      );
+      if (!current) return;
+      redraw(
+        () => notice = switch (status) {
+          'sent' => 'Labels sent. Check the printed barcodes.',
+          'cancelled' => 'Printing cancelled.',
+          _ => 'Print job completed.',
+        },
+      );
+      if (scroll.hasClients) scroll.jumpTo(0);
+      return;
     }
     final patch = setup ? <String, dynamic>{} : outputPatch();
     final result = setup
@@ -203,6 +226,7 @@ extension _Output on _SettingsState {
         rows = count(g[1], g[5], g[7], g[3]);
     return [
       panel('Label format', [
+        action('Barcode printer', () => open('printer?type=barcode')),
         small('Choose the physical sticker stock loaded in the printer.'),
         select('barcode_label_format', 'Sticker paper format', barcodeFormats),
         if (format.startsWith('custom_')) ...[

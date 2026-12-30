@@ -1,5 +1,29 @@
 // Native Flutter copy that supplements the Capacitor catalog.
 const nativeMessages = <String, String>{
+  "Receipt printer": "ဘောင်ချာပရင်တာ",
+  "Barcode printer": "ဘားကုဒ်ပရင်တာ",
+  "Printer language": "ပရင်တာ အမိန့်ပေးစနစ်",
+  "Printer resolution": "ပရင်တာ ကြည်လင်ပြတ်သားမှု",
+  "Test label size": "စမ်းသပ်မည့် စတစ်ကာအရွယ်အစား",
+  "Choose a paired Classic printer.":
+      "ချိတ်ဆက်ထားသော Bluetooth Classic ပရင်တာကို ရွေးပါ။",
+  "Connect to a label printer on your local network.":
+      "ဒေသတွင်းကွန်ရက်ရှိ စတစ်ကာပရင်တာနှင့် ချိတ်ပါ။",
+  "Set label size and content in Settings > Barcode. Copies are chosen when printing.": "စတစ်ကာအရွယ်အစားနှင့် အချက်အလက်ကို ဆက်တင် > ဘားကုဒ်တွင် သတ်မှတ်ပါ။ ပုံနှိပ်ချိန်တွင် အရေအတွက်ရွေးပါ။",
+  "Direct printing requires thermal roll stock. Use System print for sticker sheets.": "တိုက်ရိုက်ပုံနှိပ်ရန် အပူသုံးစက္ကူလိပ်ကို ရွေးပါ။ စတစ်ကာစာရွက်အတွက် ဖုန်း၏ ပုံနှိပ်စနစ်ကို သုံးပါ။",
+  "Usually port 9100. Use a trusted local network.": "ပုံမှန်အားဖြင့် ပေါ့တ် 9100 ဖြစ်သည်။ ယုံကြည်ရသော ဒေသတွင်းကွန်ရက်ကို သုံးပါ။",
+  "Pair in Android Settings, then refresh the list. BLE-only printers are unsupported.": "Android ဆက်တင်တွင် ချိတ်ပြီး စာရင်းကို ပြန်တင်ပါ။ BLE သာသုံးသော ပရင်တာများကို မပံ့ပိုးပါ။",
+  "Test print saves this printer and sends one sample label.":
+      "စမ်းသပ်ပုံနှိပ်ပါက ဤပရင်တာကို သိမ်းပြီး နမူနာစတစ်ကာ တစ်ခု ပို့ပါမည်။",
+  "Labels sent. Check the printed barcodes.":
+      "ပရင်တာသို့ ပို့ပြီးပါပြီ။ ပုံနှိပ်ထားသော ဘားကုဒ်များကို စစ်ပါ။",
+  "Check the barcode printer settings.": "ဘားကုဒ်ပရင်တာ ဆက်တင်များကို စစ်ပါ။",
+  "Invalid barcode.": "ဘားကုဒ် မမှန်ပါ။",
+  "Barcode too long. Choose a wider roll or higher printer resolution.": "ဘားကုဒ်ရှည်လွန်းသည်။ ပိုကျယ်သောစက္ကူလိပ် သို့မဟုတ် ပိုမြင့်သော ပရင်တာကြည်လင်ပြတ်သားမှုကို ရွေးပါ။",
+  "Choose a thermal roll for direct printing or use System print for sheets.": "တိုက်ရိုက်ပုံနှိပ်ရန် အပူသုံးစက္ကူလိပ်ကို ရွေးပါ။ စာရွက်အတွက် ဖုန်း၏ ပုံနှိပ်စနစ်ကို သုံးပါ။",
+  "Roll size exceeds the direct printer limit.": "စက္ကူလိပ်အရွယ်အစားသည် တိုက်ရိုက်ပုံနှိပ်နိုင်သော ကန့်သတ်ချက်ထက် ကြီးနေပါသည်။",
+  "Cannot connect. Check the printer address, pairing and printer settings.":
+      "ချိတ်ဆက်မရပါ။ ပရင်တာလိပ်စာ၊ ချိတ်ဆက်မှုနှင့် ဆက်တင်များကို စစ်ပါ။",
   "Personalization": "ကိုယ်ပိုင်အပြင်အဆင်",
   "Theme, landing page and shortcuts":
       "အရောင်၊ စတင်ဖွင့်မည့်စာမျက်နှာနှင့် ဖြတ်လမ်းများ",

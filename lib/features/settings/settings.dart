@@ -82,7 +82,14 @@ String settingsTitle(List<String> parts) => switch (parts.last) {
 };
 
 class SettingsPage extends StatelessWidget {
-  const SettingsPage(this.w, this.parts, this.onSaved, {super.key});
+  const SettingsPage(
+    this.w,
+    this.parts,
+    this.onSaved, {
+    super.key,
+    this.barcodePrinter = false,
+  });
+  final bool barcodePrinter;
   final WorkspaceController w;
   final List<String> parts;
   final ValueChanged<Map<String, dynamic>> onSaved;
@@ -162,6 +169,7 @@ class _SettingsState extends State<_Section> {
   Uint8List? preview;
   String? previewError;
   String previewPaper = '';
+  late bool barcodePrinter = widget.page.barcodePrinter;
   final paired = <String, String>{};
   int? pairedTotal;
   bool listing = false;
@@ -408,7 +416,7 @@ class _SettingsState extends State<_Section> {
   Future<void> save() => run(() async {
     FocusScope.of(context).unfocus();
     if (section == 'printer') {
-      await ReceiptPrinter.save(printerConfig());
+      await savePrinter(printerConfig());
       back('Printer settings saved on this device.');
       return;
     }

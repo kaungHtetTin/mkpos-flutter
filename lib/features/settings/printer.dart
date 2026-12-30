@@ -20,14 +20,49 @@ const localSample = <String, dynamic>{
 extension _Printer on _SettingsState {
   Future<PrinterConfig> loadPrinter() async {
     try {
-      return await ReceiptPrinter.load();
+      return barcodePrinter
+          ? await BarcodePrinter.load()
+          : await ReceiptPrinter.load();
     } on ApiException catch (e) {
       if (current) notice = e.message;
-      return {...ReceiptPrinter.defaults};
+      return barcodePrinter
+          ? {...BarcodePrinter.defaults}
+          : {...ReceiptPrinter.defaults};
     }
   }
 
-  PrinterConfig printerConfig() => ReceiptPrinter.validate(draft);
+  PrinterConfig printerConfig() => barcodePrinter
+      ? BarcodePrinter.validate(draft)
+      : ReceiptPrinter.validate(draft);
+
+  Future<void> savePrinter(PrinterConfig profile) => barcodePrinter
+      ? BarcodePrinter.save(profile)
+      : ReceiptPrinter.save(profile);
+
+  Future<void> choosePrinter(bool barcode) async {
+    if (barcode == barcodePrinter ||
+        busy ||
+        !await _leave() ||
+        !mounted ||
+        !current) {
+      return;
+    }
+    if (ModalRoute.of(context)?.isCurrent != true) return;
+    FocusScope.of(context).unfocus();
+    redraw(() {
+      ++listId;
+      listing = false;
+      listError = notice = null;
+      errors.clear();
+      paired.clear();
+      pairedTotal = null;
+      barcodePrinter = barcode;
+      dirty = false;
+      originalForm = null;
+      loading = true;
+    });
+    await load();
+  }
 
   void connection(String? mode) {
     if (mode == null || mode == value('connection')) return;
@@ -83,6 +118,20 @@ extension _Printer on _SettingsState {
         bt = mode == 'bluetooth';
     return [
       panel('Connection type', [
+        Wrap(
+          spacing: MkSpace.xs,
+          children: [
+            for (final (barcode, label) in const [
+              (false, 'Receipt printer'),
+              (true, 'Barcode printer'),
+            ])
+              MkChoiceButton(
+                label: label,
+                selected: barcodePrinter == barcode,
+                onPressed: () => choosePrinter(barcode),
+              ),
+          ],
+        ),
         if (ReceiptPrinter.android)
           RadioGroup<String>(
             groupValue: mode,
@@ -114,7 +163,13 @@ extension _Printer on _SettingsState {
                       label,
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
-                    subtitle: small(desc),
+                    subtitle: small(
+                      barcodePrinter && id != 'system'
+                          ? (id == 'tcp'
+                                ? 'Connect to a label printer on your local network.'
+                                : 'Choose a paired Classic printer.')
+                          : desc,
+                    ),
                   ),
               ],
             ),
@@ -128,26 +183,45 @@ extension _Printer on _SettingsState {
           ),
       ], 'Printer settings are saved on this device only.'),
       panel('Print settings', [
-        small('Paper size'),
-        choices('paper', {
-          for (final e in _paper.entries)
-            if (ReceiptPrinter.supportsPaper(mode, e.key)) e.key: e.value,
-        }),
-        if (system && ReceiptPrinter.android) ...[
-          printerSwitch('color', 'Color output'),
-          if (value('paper') == 'a4')
-            printerSwitch('landscape', 'Landscape for A4 documents'),
+        if (barcodePrinter) ...[
           small(
-            value('paper') == 'a5'
-                ? 'Choose an A5 printer or Save as PDF, then check that the paper size is A5.'
-                : 'Choose the printer and number of copies in the Android print dialog.',
+            'Set label size and content in Settings > Barcode. Copies are chosen when printing.',
           ),
+          if (!system) ...[
+            small('Printer language'),
+            choices('protocol', BarcodePrinter.protocols),
+            small('Printer resolution'),
+            choices('dpi', BarcodePrinter.resolutions),
+            small(
+              'Direct printing requires thermal roll stock. Use System print for sticker sheets.',
+            ),
+          ],
+          select('testFormat', 'Test label size', {
+            for (final e in barcodeFormats.entries)
+              if (e.key.startsWith('roll_')) e.key: e.value,
+          }),
+        ] else ...[
+          small('Paper size'),
+          choices('paper', {
+            for (final e in _paper.entries)
+              if (ReceiptPrinter.supportsPaper(mode, e.key)) e.key: e.value,
+          }),
+          if (system && ReceiptPrinter.android) ...[
+            printerSwitch('color', 'Color output'),
+            if (value('paper') == 'a4')
+              printerSwitch('landscape', 'Landscape for A4 documents'),
+            small(
+              value('paper') == 'a5'
+                  ? 'Choose an A5 printer or Save as PDF, then check that the paper size is A5.'
+                  : 'Choose the printer and number of copies in the Android print dialog.',
+            ),
+          ],
         ],
         if (mode == 'tcp') ...[
           field('host', 'Printer IP / hostname', type: TextInputType.url),
           number('port', 'Port'),
           small(
-            'Usually port 9100. Use a trusted local network and a printer that supports ESC/POS.',
+            barcodePrinter ? 'Usually port 9100. Use a trusted local network.' : 'Usually port 9100. Use a trusted local network and a printer that supports ESC/POS.',
           ),
         ],
         if (bt) ...[
@@ -156,7 +230,9 @@ extension _Printer on _SettingsState {
             'compatibility': 'Compatibility (slower)',
           }),
           small(
-            'Use Compatibility if receipts are incomplete. Pair in Android Settings, then refresh the list. BLE-only printers are unsupported.',
+            barcodePrinter
+                ? 'Pair in Android Settings, then refresh the list. BLE-only printers are unsupported.'
+                : 'Use Compatibility if receipts are incomplete. Pair in Android Settings, then refresh the list. BLE-only printers are unsupported.',
           ),
           action(
             'Open pairing',
@@ -213,7 +289,7 @@ extension _Printer on _SettingsState {
               () => listPaired(reset: pairedTotal == null),
             ),
         ],
-        if (!system) ...[
+        if (!system && !barcodePrinter) ...[
           number('copies', 'Copies'),
           printerSwitch('cut', 'Cut paper automatically'),
           small(
@@ -236,7 +312,9 @@ extension _Printer on _SettingsState {
         ),
         action('Test print', listing ? null : testPrint),
         small(
-          'Test print saves these settings and prints a local sample. A connection check sends no receipt.',
+          barcodePrinter
+              ? 'Test print saves this printer and sends one sample label.'
+              : 'Test print saves these settings and prints a local sample. A connection check sends no receipt.',
         ),
       ]),
       if (busy) small('Working… Finish or cancel any open print dialog.'),

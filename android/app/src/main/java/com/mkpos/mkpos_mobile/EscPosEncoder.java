@@ -7,6 +7,13 @@ public final class EscPosEncoder {
         int rowBytes = width / 8;
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         out.write(29); out.write(118); out.write(48); out.write(0); out.write(rowBytes & 255); out.write(rowBytes >> 8); out.write(height & 255); out.write(height >> 8);
+        byte[] data = raster(pixels, width, height);
+        out.write(data, 0, data.length);
+        return out.toByteArray();
+    }
+
+    static byte[] raster(int[] pixels, int width, int height) {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
         for (int y = 0; y < height; y++) for (int x = 0; x < width; x += 8) {
             int bits = 0;
             for (int b = 0; b < 8; b++) {

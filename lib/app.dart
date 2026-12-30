@@ -118,8 +118,13 @@ class _MkposAppState extends State<MkposApp> {
   }
 
   late final Map<String, ContactController> _contacts;
-  Widget _settingsPage(List<String> parts) =>
-      SettingsPage(_workspace, parts, _applySettings);
+  Widget _settingsPage(List<String> parts, {bool barcodePrinter = false}) =>
+      SettingsPage(
+        _workspace,
+        parts,
+        _applySettings,
+        barcodePrinter: barcodePrinter,
+      );
   void _applySettings(Map<String, dynamic> values) {
     if (values['items'] is List) {
       _inventory.applyPrices(values);
@@ -777,6 +782,10 @@ class _MkposAppState extends State<MkposApp> {
                                     WorkspaceBranchBackHandler(
                                       child: _settingsPage(
                                         state.uri.pathSegments,
+                                        barcodePrinter:
+                                            section == 'printer' &&
+                                            state.uri.queryParameters['type'] ==
+                                                'barcode',
                                       ),
                                     ),
                                 routes: [

@@ -3,7 +3,7 @@ package com.mkpos.mkpos_mobile;
 import java.io.IOException;
 import java.io.InterruptedIOException;
 import java.io.OutputStream;
-import java.util.List;
+
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.LongSupplier;
@@ -50,12 +50,12 @@ public final class ThermalTransfer {
 
     @FunctionalInterface public interface Pause { void sleep(long millis) throws InterruptedException; }
 
-    public static void send(OutputStream out, List<byte[]> frames, int copies, Policy policy,
+    public static void send(OutputStream out, Iterable<byte[]> frames, int copies, Policy policy,
                             Progress progress, Pause pause) throws IOException, InterruptedException {
-        if (copies < 1 || copies > 10 || frames.isEmpty()) throw new IllegalArgumentException("Invalid print job");
+        if (copies < 1 || copies > 10) throw new IllegalArgumentException("Invalid print job");
         for (int copy = 0; copy < copies; copy++) {
-            for (int frame = 0; frame < frames.size(); frame++) {
-                byte[] data = frames.get(frame);
+            int frame = 0;
+            for (byte[] data : frames) {
                 for (int offset = 0; offset < data.length; offset += policy.chunkBytes) {
                     progress.check();
                     int count = Math.min(policy.chunkBytes, data.length - offset);
@@ -67,8 +67,9 @@ public final class ThermalTransfer {
                 out.flush();
                 // The reset and each image are separate frames: pause only after
                 // the full command payload, never insert bytes inside an image.
-                pause.sleep(frame == 0 ? policy.resetDelayMs : policy.bandDelayMs);
+                pause.sleep(frame++ == 0 ? policy.resetDelayMs : policy.bandDelayMs);
             }
+            if (frame == 0) throw new IllegalArgumentException("Empty print job");
             progress.check();
             out.flush();
             // Keep the socket and busy guard held through this conservative wait.

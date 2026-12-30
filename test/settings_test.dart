@@ -124,6 +124,7 @@ void main() {
           };
         case 'check':
           return 'Connection available.';
+        case 'labels':
         case 'print':
           return 'sent';
         case 'pair':
@@ -589,6 +590,95 @@ void main() {
       await tap(t, find.text('Thermal Test'));
       await button(t, 'Save printer');
       expect((await ReceiptPrinter.load())['address'], 'AA:BB:CC:DD:EE:FF');
+      expect(writes, isEmpty);
+    },
+  );
+  testWidgets(
+    'Barcode printer saves a separate local profile and tests one label',
+    (t) async {
+      await fixture().launch(t, initialPath: '/settings/printer', width: 360);
+      await tap(t, find.text('Barcode printer'));
+      await tap(t, find.byKey(const ValueKey('printer-tcp')));
+      await capture(t, 'barcode-printer');
+      await button(t, 'Check connection');
+      expect(find.textContaining('Enter an IP address'), findsOneWidget);
+      await t.enterText(input('host'), '192.168.1.9');
+      await tap(t, find.text('ZPL'));
+      await tap(t, find.text('300 dpi'));
+      await button(t, 'Check connection');
+      expect(calls.single.method, 'check');
+      expect((await BarcodePrinter.load())['connection'], 'system');
+      await button(t, 'Test print');
+      expect(calls.last.method, 'labels');
+      final job = calls.last.arguments;
+      expect(job['protocol'], 'zpl');
+      expect(job['widthDots'], 480);
+      expect(job['heightDots'], 360);
+      expect(job['labelCopies'], 1);
+      expect(job['labels'].single['value'], '12345678');
+      expect((await BarcodePrinter.load())['host'], '192.168.1.9');
+      await tap(t, find.text('Receipt printer'));
+      expect(find.text('A5'), findsOneWidget);
+      await tap(t, find.text('58 mm'));
+      await button(t, 'Save printer');
+      expect((await ReceiptPrinter.load())['paper'], '58mm');
+      expect((await BarcodePrinter.load())['protocol'], 'zpl');
+      expect(writes, isEmpty);
+    },
+  );
+  testWidgets(
+    'Barcode settings retain the draft across printer Back and save',
+    (t) async {
+      final app = fixture();
+      await app.launch(t, initialPath: '/settings/barcode', width: 360);
+      await tap(t, find.text('Show product name'));
+      final requests = app.businessRequests.length;
+      await button(t, 'Barcode printer');
+      expect(find.text('Test label size'), findsOneWidget);
+      await back(t);
+      expect(h.route(t), '/settings/barcode');
+      await button(t, 'Barcode printer');
+      await tap(t, find.byKey(const ValueKey('printer-bluetooth')));
+      await button(t, 'Refresh paired devices');
+      await tap(t, find.text('Thermal Test'));
+      await tap(t, find.text('ESC/POS'));
+      await button(t, 'Save printer');
+      expect(h.route(t), '/settings/barcode');
+      expect(app.businessRequests.length, requests);
+      expect((await BarcodePrinter.load())['address'], 'AA:BB:CC:DD:EE:FF');
+      expect((await ReceiptPrinter.load())['connection'], 'system');
+      await button(t, 'Save barcode');
+      expect(writes.single['barcode_show_name'], '0');
+    },
+  );
+  testWidgets(
+    'Barcode printer protects unsaved changes and returns without a refetch',
+    (t) async {
+      final app = fixture();
+      await app.launch(t, initialPath: '/settings/barcode', width: 360);
+      await capture(t, 'barcode');
+      final requests = app.businessRequests.length;
+      await button(t, 'Barcode printer');
+      await tap(t, find.byKey(const ValueKey('printer-tcp')));
+      await t.enterText(input('host'), 'printer.local');
+      await t.testTextInput.receiveAction(TextInputAction.done);
+      await t.pumpAndSettle();
+      await tap(t, find.text('Receipt printer'));
+      expect(find.text('Unsaved changes'), findsOneWidget);
+      await back(t);
+      expect(find.text('printer.local'), findsOneWidget);
+      await tap(t, find.text('Receipt printer'));
+      await button(t, 'Discard');
+      expect(find.text('A5'), findsOneWidget);
+      await tap(t, find.text('Barcode printer'));
+      expect(find.text('printer.local'), findsNothing);
+      await tap(t, find.byTooltip('Back'));
+      expect(h.route(t), '/settings/barcode');
+      await button(t, 'Barcode printer');
+      await button(t, 'Cancel');
+      expect(h.route(t), '/settings/barcode');
+      expect(app.businessRequests.length, requests);
+      expect((await BarcodePrinter.load())['connection'], 'system');
       expect(writes, isEmpty);
     },
   );

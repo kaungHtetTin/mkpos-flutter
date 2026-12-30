@@ -3,12 +3,11 @@ import 'dart:async';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pdf/widgets.dart' as pw;
-import 'package:printing/printing.dart';
 
 import '../../core/network/api_client.dart';
 import '../../core/network/paged_controller.dart';
 import '../../core/ui/mk_ui.dart';
-import '../printing/barcode_document.dart';
+import '../printing/receipt_printer.dart';
 import '../printing/barcode_layout.dart';
 import 'inventory_controller.dart';
 
@@ -32,7 +31,7 @@ class _BarcodePageState extends State<BarcodePage> {
   final scroll = ScrollController();
   Timer? debounce;
   String? format, error;
-  bool printing = false, preparing = false;
+  bool printing = false, preparing = false, sent = false;
   int copies = 1;
   late final list = PagedController(
     fetch: (params) {
@@ -111,6 +110,7 @@ class _BarcodePageState extends State<BarcodePage> {
     if (printing || !active || selected.isEmpty) return;
     setState(() {
       printing = true;
+      sent = false;
       error = null;
     });
     try {
@@ -118,23 +118,19 @@ class _BarcodePageState extends State<BarcodePage> {
       if (!active) return;
       if (raw is! Map) throw const ApiException('Unable to load settings.');
       final layout = format ?? raw['barcode_label_format'];
-      final paper = BarcodePaper(
-        raw,
-        barcodeFormats.containsKey(layout) ? layout : 'sheet_a4_3x8',
+      if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+      final status = await BarcodePrinter.print(
+        settings: raw,
+        format: barcodeFormats.containsKey(layout) ? layout : 'sheet_a4_3x8',
+        products: selected.values.toList(),
+        copies: copies,
+        title: context.tr('Barcode printing'),
+        allowed: () => active && ModalRoute.of(context)?.isCurrent == true,
       );
-      final bytes = await paper.render([
-        for (final p in selected.values)
-          for (int i = 0; i < copies; i++) p,
-      ]);
-      if (!active || !mounted || ModalRoute.of(context)?.isCurrent != true) {
-        return;
+      if (status == 'sent' && active && mounted) {
+        setState(() => sent = true);
+        if (scroll.hasClients) scroll.jumpTo(0);
       }
-      await Printing.layoutPdf(
-        name: context.tr('Barcode printing'),
-        format: paper.page,
-        dynamicLayout: false,
-        onLayout: (_) => bytes,
-      );
     } catch (e) {
       if (active) {
         if (scroll.hasClients) scroll.jumpTo(0);
@@ -203,6 +199,12 @@ class _BarcodePageState extends State<BarcodePage> {
     return MkPanel(
       child: MkStack(
         children: [
+          if (sent)
+            MkNotice(
+              message: 'Labels sent. Check the printed barcodes.',
+              tone: MkTone.success,
+              onDismiss: () => setState(() => sent = false),
+            ),
           if (error != null)
             MkNotice(
               message: error!,

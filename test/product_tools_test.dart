@@ -2,6 +2,10 @@ import 'dart:convert';
 import 'dart:ui' show Size;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/services.dart' show MethodCall;
+import 'package:flutter_secure_storage/flutter_secure_storage.dart'
+    show FlutterSecureStorage;
+import 'package:mkpos_mobile/features/printing/receipt_printer.dart';
 
 import 'dart:typed_data';
 
@@ -78,6 +82,52 @@ class _CsvPicker extends FilePickerPlatform {
 
 void main() {
   useUiFonts();
+  testWidgets(
+    'Direct barcode job rejects sheets and preserves copies and selection on retry',
+    (t) async {
+      final f = inv.InventoryFixture(count: 6);
+      await f.harness.launch(
+        t,
+        initialPath: '/barcodes',
+        width: 1024,
+        height: 768,
+      );
+      FlutterSecureStorage.setMockInitialValues({});
+      await BarcodePrinter.save({'connection': 'tcp', 'host': '192.168.1.8'});
+      final calls = <MethodCall>[];
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(ReceiptPrinter.channel, (call) async {
+        calls.add(call);
+        return 'sent';
+      });
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(ReceiptPrinter.channel, null),
+      );
+      await t.tap(find.text('Product 001'));
+      await t.pumpAndSettle();
+      await t.tap(find.byTooltip('Increase quantity'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Print labels (2)'));
+      await t.pumpAndSettle();
+      expect(find.textContaining('Choose a thermal roll'), findsOneWidget);
+      expect(calls, isEmpty);
+      await t.tap(find.text('Use barcode settings'));
+      await t.pumpAndSettle();
+      await t.tap(find.textContaining('Thermal roll').first);
+      await t.pumpAndSettle();
+      await t.tap(find.text('Print labels (2)'));
+      await t.pumpAndSettle();
+      expect(calls.single.method, 'labels');
+      final job = calls.single.arguments;
+      expect(job['protocol'], 'tspl');
+      expect(job['labelCopies'], 2);
+      expect(job['widthDots'], 320);
+      expect(job['labels'].single['name'], 'Product 001');
+      expect(job['labels'].single['bars'], isNotEmpty);
+      expect(find.text('Print labels (2)'), findsOneWidget);
+    },
+  );
   testWidgets('Barcode paper menu keeps the search and product list in place', (
     t,
   ) async {
