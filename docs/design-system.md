@@ -4,6 +4,8 @@
 
 Settings > Personalization > Interface animations is saved per account and defaults to on. The device's reduced motion setting takes precedence. Read `MediaQuery.disableAnimationsOf(context)` inside the app and use `mkDuration(context)` for optional transitions.
 
+Android page pushes and ordinary Back use an opaque horizontal slide in `_MkAndroidTransitions`. Keep the scaffold background behind the moving content so text on the previous page cannot show through gaps. Flutter handles interactive predictive Back. Tabs retain their indexed stacks and dialogs and sheets keep their own transitions. Run `test/page_transition_test.dart` to check intermediate frames, predictive Back and reduced motion.
+
 Use `MkMotion` with a stable value such as a step number or record ID. Keep the scroll controller, focus and navigation state alive during changes. Use `MkResults` for filtered lists. Rows should stay still on first build, scroll and pagination. Keep short feedback around 180 ms, form steps at 200 ms and chart reveals at 440 ms. Use count-up only for summary metrics. Screen readers should receive the final value immediately.
 
 Cart updates take effect on tap. Only one decorative flight can run at a time. Departing rows cannot receive taps or focus. Keep View cart and Checkout accessible throughout. See `test/motion_test.dart`, `test/sell_test.dart` and `test/settings_test.dart`.

@@ -249,9 +249,14 @@ abstract final class AppTheme {
   }
 }
 
-// Retain Android's interactive back gesture and shorten routine transitions.
+// Keep Android's interactive Back gesture, but never cross-fade page text.
 class _MkAndroidTransitions extends PredictiveBackPageTransitionsBuilder {
   const _MkAndroidTransitions();
+  static final _slide = Tween<Offset>(
+    begin: const Offset(1, 0),
+    end: Offset.zero,
+  ).chain(CurveTween(curve: Curves.easeInOutCubic));
+
   @override
   Duration get transitionDuration => const Duration(milliseconds: 240);
   @override
@@ -264,16 +269,36 @@ class _MkAndroidTransitions extends PredictiveBackPageTransitionsBuilder {
     Animation<double> secondaryAnimation,
     Widget child,
   ) {
-    if (MediaQuery.disableAnimationsOf(context)) return child;
-    return super.buildTransitions(
-      route,
-      context,
-      animation,
-      secondaryAnimation,
-      FadeTransition(
-        opacity: animation.drive(CurveTween(curve: Curves.easeOutCubic)),
-        child: child,
-      ),
+    if (!route.opaque) return child;
+    // Workspace routes share a Scaffold. Cover gaps between rows as well as
+    // the rows themselves while the previous route is still being painted.
+    final page = Material(
+      color:
+          Scaffold.maybeOf(context)?.widget.backgroundColor ??
+          Theme.of(context).scaffoldBackgroundColor,
+      child: child,
+    );
+    if (MediaQuery.disableAnimationsOf(context)) return page;
+    return ValueListenableBuilder<bool>(
+      valueListenable: route.navigator!.userGestureInProgressNotifier,
+      child: page,
+      builder: (context, gesturing, page) {
+        // Keep Flutter's gesture detector mounted. Pin its ordinary fade
+        // fallback at rest, and drive only the opaque foreground page.
+        return super.buildTransitions<T>(
+          route,
+          context,
+          gesturing ? animation : kAlwaysCompleteAnimation,
+          gesturing ? secondaryAnimation : kAlwaysDismissedAnimation,
+          SlideTransition(
+            position: gesturing
+                ? const AlwaysStoppedAnimation(Offset.zero)
+                : animation.drive(_slide),
+            textDirection: Directionality.of(context),
+            child: page,
+          ),
+        );
+      },
     );
   }
 }
